@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espalier</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Mes programmes d’étirements et de musculation">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EFF3F1" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0C1716" media="(prefers-color-scheme:dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Espalier">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<style>
+:root{--bg:#EFF3F1;--card:#FFFFFF;--ink:#15302F;--mut:#566C69;--line:#D7E0DD;--etir:#0B7472;--muscu:#C23F22;--etirbg:#DCEEEC;--muscubg:#FBE6DF;
+--fig:#33524F;--fig2:#9DB3B0;--shirt:#6E8F8B;--shirt2:#B9CAC7;--short:#1D3735;--short2:#87A09D;--hot:var(--muscu);--prop:#C9D4D1;--wood:#B98146;--wood2:#E0BC8E;--iron:#15302F;--band:#D99A15;--btn:#15302F;--btnt:#FFFFFF;--rest:#E3ECE9;
+--num:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0C1716;--card:#152524;--ink:#E9F1EF;--mut:#9AB0AD;--line:#273C3A;--etir:#55C6C0;--muscu:#FF8160;--etirbg:#17383A;--muscubg:#43251E;
+--fig:#B9CFCB;--fig2:#5A7672;--shirt:#7FA39E;--shirt2:#45605D;--short:#E3EEEC;--short2:#6B8783;--prop:#34504D;--wood:#C99258;--wood2:#7D6040;--iron:#F0F5F4;--band:#F0B93A;--btn:#E9F1EF;--btnt:#0C1716;--rest:#1B2F2D}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%;overscroll-behavior-y:none;touch-action:manipulation}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid var(--etir);outline-offset:2px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+h1{font-size:30px;line-height:1.1;font-weight:760;letter-spacing:-.02em}
+h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.mut{color:var(--mut)}.sm{font-size:14px}.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.et{--hot:var(--etir)}
+.fig{display:block;width:100%;height:100%}
+#app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 104px)}
+#app.page{padding-bottom:calc(env(safe-area-inset-bottom) + 120px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px;min-height:44px}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);display:flex;justify-content:center;z-index:5}
+nav button{flex:1;max-width:130px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut)}
+nav button[aria-current]{color:var(--ink)}
+nav svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current] svg{stroke-width:2.6}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;background:var(--btn);color:var(--btnt);font-weight:700;text-align:center;text-decoration:none}
+.btn.sec2{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.warn{background:transparent;color:var(--muscu);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn:disabled{opacity:.4}
+.w{width:100%}
+.link{min-height:44px;padding:0 4px;font-weight:650;color:var(--etir);display:inline-flex;align-items:center}
+.today{background:var(--card);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.today .strip{display:flex;gap:2px;overflow-x:auto;padding:14px 14px 0;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip>div{flex:0 0 104px;height:92px}
+.today .in{padding:12px 18px 18px;display:grid;gap:14px}
+.mix{display:flex;height:6px;gap:3px;border-radius:3px;overflow:hidden}
+.mix i{background:var(--etir);border-radius:3px}.mix i.m{background:var(--muscu)}
+.list{background:var(--card);border-radius:18px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;min-height:64px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .g{flex:1;min-width:0}
+.row b{display:block;font-weight:680}
+.thumb{flex:0 0 58px;height:50px;border-radius:10px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 15px;border-radius:22px;background:var(--card);font-weight:620;font-size:15px;box-shadow:inset 0 0 0 1.5px var(--line);display:inline-flex;align-items:center;justify-content:center}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.days .chip{padding:0;text-transform:capitalize;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex{background:var(--card);border-radius:18px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ex .pic{height:104px}
+.ex b{font-size:15px;line-height:1.22;font-weight:680}
+.ex.off{opacity:.55}
+.tag{font-size:13px;font-weight:650;color:var(--etir)}.tag.m{color:var(--muscu)}
+label.f{display:grid;gap:6px;font-weight:640;margin-top:16px}
+input[type=text],textarea,select{width:100%;min-height:50px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);padding:12px 14px;font-size:16px;font-weight:450}
+textarea{min-height:96px;resize:vertical;line-height:1.4}
+.step{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{width:46px;height:46px;border-radius:14px;background:var(--bg);font-size:24px;display:grid;place-items:center;font-weight:500}
+.stp output{min-width:74px;text-align:center;font-weight:700;font-family:var(--num);font-variant-numeric:tabular-nums}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none;margin:0;transition:background .15s}
+.sw:before{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;left:3px;top:3px;transition:transform .15s;box-shadow:0 1px 3px #0003}
+.sw:checked{background:var(--etir)}.sw:checked:before{transform:translateX(20px)}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ic:disabled{opacity:.25}
+.note{background:var(--etirbg);border-radius:16px;padding:13px 16px;font-size:15px;margin-bottom:14px}
+.note.r{background:var(--muscubg)}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:10px;justify-content:center;z-index:6}
+.bar .btn{flex:1;max-width:260px;padding:0 10px}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg)}
+dialog.sheet{width:100%;max-width:560px;max-height:90vh;max-height:90dvh;margin:auto auto 0;border-radius:24px 24px 0 0;overflow:hidden;flex-direction:column}
+dialog.sheet[open]{display:flex;animation:up .22s cubic-bezier(.2,.8,.3,1)}
+dialog::backdrop{background:#07100F99}
+.sh{display:flex;align-items:center;gap:10px;padding:16px 10px 8px 20px}.sh h2{flex:1}
+.sb{overflow-y:auto;padding:4px 20px calc(env(safe-area-inset-bottom) + 20px);overscroll-behavior:contain}
+.sb .list{padding:0 14px}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:620;font-size:15px;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:88vw;width:max-content;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* séance */
+#play{position:fixed;inset:0;z-index:30;background:var(--card);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 14px calc(env(safe-area-inset-bottom) + 14px);transition:background .3s}
+#play.on{display:flex}
+#play.repos{background:var(--rest)}#play.prep{background:var(--bg)}
+.ptop{display:flex;align-items:center;gap:4px}.ptop .t{flex:1;text-align:center;font-weight:650;font-size:15px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmid{flex:1;min-height:0;display:flex;gap:10px;padding:8px 0}
+.lad{flex:0 0 30px;display:flex;flex-direction:column-reverse;justify-content:space-between;border-left:5px solid var(--wood);border-right:5px solid var(--wood);border-radius:4px;padding:10px 0}
+.lad i{display:block;height:7px;background:var(--line);margin:0 -1px;transition:background .3s}
+.lad i.ok{background:var(--wood)}.lad i.now{background:linear-gradient(90deg,var(--hot) var(--pc,0%),var(--line) var(--pc,0%))}
+.pfig{flex:1;min-width:0;display:flex;align-items:center}.pfig img{width:100%;height:100%;object-fit:contain;border-radius:16px}
+.pinf{text-align:center;padding:0 6px}
+.pinf .k{font-weight:650;font-size:15px;color:var(--mut);min-height:22px}
+.pinf h2{font-size:25px;line-height:1.12;font-weight:760;margin:2px 0 6px;letter-spacing:-.015em}
+.pinf .cote{display:inline-block;font-weight:720;font-size:17px;color:var(--hot)}
+.big{font:740 clamp(84px,17vh,150px)/.95 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:4px 0 2px}
+.big small{font-size:.3em;font-weight:640;letter-spacing:0;color:var(--mut);margin-left:.15em}
+.pbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.pbar i{display:block;height:100%;width:100%;background:var(--hot);transform-origin:0 50%;transform:scaleX(0)}
+.cue{font-size:15px;color:var(--mut);min-height:42px;display:grid;place-items:center;padding:0 8px}
+.adj{height:46px;display:flex;justify-content:center;align-items:center;margin:4px 0 8px}
+.adj .stp button{background:var(--bg)}.prep .adj .stp button,.repos .adj .stp button{background:var(--card)}
+.ctl{display:flex;justify-content:center;align-items:center;gap:22px}
+.ctl .ic{width:62px;height:62px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line)}.ctl .ic svg{width:28px;height:28px}
+.ctl .pp{width:84px;height:84px;background:var(--btn);color:var(--btnt);box-shadow:none}.ctl .pp svg{width:38px;height:38px}
+.bilan{overflow-y:auto;flex:1;padding:6px 4px 12px;max-width:560px;width:100%;margin:0 auto}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.seg .chip{padding:0 4px;font-size:15px}
+.rate{padding:14px 0;border-top:1px solid var(--line)}
+@media (max-height:700px){.cue{min-height:0}.big{font-size:80px}.pinf h2{font-size:22px}.ctl .pp{width:70px;height:70px}.ctl .ic{width:54px;height:54px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.et path[marker-end]{marker-end:url(#ahe)}
+.pic img,.strip img,#xf img{display:block;width:100%;height:100%;object-fit:contain;border-radius:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="var(--muscu)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="ahe" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="var(--etir)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg>
+<main id="app"></main>
+<nav aria-label="Navigation"></nav>
+<section id="play" aria-label="Séance en cours"></section>
+<dialog id="sheet" class="sheet" aria-labelledby="sht"></dialog>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* ---------- Schémas : un mannequin articulé, dessiné en SVG ---------- */
+const FIG = (() => {
+  const T = 52, TH = 42, SH = 42, UA = 28, FA = 27, R = Math.PI / 180, FL = 196;
+  const mix = (a, b, t) => {
+    if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * t;
+    if (Array.isArray(a) && Array.isArray(b)) return a.map((v, i) => mix(v, b[i], t));
+    return a;
+  };
+  const f1 = n => Math.round(n * 10) / 10;
+  const pt = p => f1(p[0]) + ' ' + f1(p[1]);
+  const pol = (o, ang, l) => [o[0] + Math.cos(ang * R) * l, o[1] - Math.sin(ang * R) * l];
+  function ik(o, t, l1, l2, s) {
+    let dx = t[0] - o[0], dy = t[1] - o[1], d = Math.hypot(dx, dy) || .01;
+    const m = Math.min(d, l1 + l2 - .05);
+    const e = [o[0] + dx / d * m, o[1] + dy / d * m];
+    const a = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + m * m - l2 * l2) / (2 * l1 * m))));
+    const b = Math.atan2(dy, dx) + a * (s || 1);
+    return { j: [o[0] + Math.cos(b) * l1, o[1] + Math.sin(b) * l1], e, miss: d - m };
+  }
+  const line = (a, b, w, c) => `<path d="M${pt(a)}L${pt(b)}" stroke="${c}" stroke-width="${w}"/>`;
+  const limb = (a, j, e, w1, w2, c) => line(a, j, w1, c) + line(j, e, w2, c);
+  const N = 'var(--fig)', F = 'var(--fig2)', S = 'var(--shirt)', K = 'var(--short)', H = 'var(--hot)', P = 'var(--prop)', W = 'var(--wood)';
+
+  /* articulations d'une pose */
+  function joints(p) {
+    const sw = p.sw || 0, hw = p.hw || 0, st = p.stilt == null ? p.a - 90 : p.stilt, tl = p.tilt || 0;
+    const h = p.h, s = pol(h, p.a, T);
+    const o = (c, w, a) => [[c[0] - Math.cos(a * R) * w, c[1] + Math.sin(a * R) * w], [c[0] + Math.cos(a * R) * w, c[1] - Math.sin(a * R) * w]];
+    const [hN, hF] = o(h, hw, tl), [sN, sF] = o(s, sw, st);
+    const J = { h, s, hN, hF, sN, sF, head: pol(s, p.hd == null ? p.a : p.hd, 21), miss: [] };
+    for (const x of ['N', 'F']) {
+      const hp = x === 'N' ? hN : hF, so = x === 'N' ? sN : sF;
+      const ft = p['f' + x], kk = p['K' + x], hd = p['h' + x], ee = p['E' + x];
+      if (kk) { J['k' + x] = kk; J['f' + x] = ft; } else { const r = ik(hp, ft, TH, SH, p['k' + x] || 1); J['k' + x] = r.j; J['f' + x] = r.e; if (r.miss > 2.5) J.miss.push('jambe' + x + ' ' + f1(r.miss)); }
+      if (ee) { J['e' + x] = ee; J['m' + x] = hd; } else if (hd) { const r = ik(so, hd, UA, FA, p['e' + x] || 1); J['e' + x] = r.j; J['m' + x] = r.e; if (r.miss > 2.5) J.miss.push('bras' + x + ' ' + f1(r.miss)); }
+    }
+    return J;
+  }
+  function body(p, J) {
+    const front = !!p.front, far = front ? N : F, out = [];
+    const leg = x => {
+      const c = x === 'N' ? N : far, a = p['t' + x] == null ? (front ? -90 : 0) : p['t' + x];
+      const hp = J['h' + x], k = J['k' + x], f = J['f' + x];
+      const l = front && p['t' + x] == null ? 3 : 14;
+      const fo = [f[0], f[1] + (front ? 3 : 3.5)];
+      return limb(hp, k, f, 17, 12.5, c) + line(fo, pol(fo, a, l), front ? 10 : 8.5, c) + line(hp, mix(hp, k, .5), 18, x === 'N' || front ? K : 'var(--short2)');
+    };
+    const arm = x => J['m' + x] ? limb(J['s' + x], J['e' + x], J['m' + x], 10.5, 8.5, x === 'N' ? N : far) + line(J['s' + x], mix(J['s' + x], J['e' + x], .45), 12, x === 'N' || front ? S : 'var(--shirt2)') : '';
+    let torso;
+    if (front) {
+      const q = (a, b) => pt(a) + 'L' + pt(b);
+      const mid = [(J.h[0] + J.s[0]) / 2 + (p.arch || 0) * Math.sin(p.a * R), (J.h[1] + J.s[1]) / 2 + (p.arch || 0) * Math.cos(p.a * R)];
+      const hwv = [(J.hF[0] - J.hN[0]) * .42, (J.hF[1] - J.hN[1]) * .42], swv = [(J.sF[0] - J.sN[0]) * .36, (J.sF[1] - J.sN[1]) * .36];
+      const mL = [mid[0] - (hwv[0] + swv[0]) * .55, mid[1] - (hwv[1] + swv[1]) * .55], mR = [mid[0] + (hwv[0] + swv[0]) * .55, mid[1] + (hwv[1] + swv[1]) * .55];
+      const a1 = [J.s[0] - swv[0], J.s[1] - swv[1]], a2 = [J.s[0] + swv[0], J.s[1] + swv[1]], b1 = [J.h[0] - hwv[0], J.h[1] - hwv[1]], b2 = [J.h[0] + hwv[0], J.h[1] + hwv[1]];
+      torso = `<path d="M${pt(a1)}Q${pt(mL)} ${pt(b1)}L${pt(b2)}Q${pt(mR)} ${pt(a2)}Z" fill="${S}" stroke="${S}" stroke-width="15"/>` + `<path d="M${pt(J.hN)}L${pt(J.hF)}" stroke="${K}" stroke-width="17"/>`;
+    } else {
+      const m = [(J.h[0] + J.s[0]) / 2, (J.h[1] + J.s[1]) / 2], ar = p.arch || 0;
+      const c = [m[0] + Math.sin(p.a * R) * ar * 2 * -1, m[1] - Math.cos(p.a * R) * ar * 2];
+      J.mid = [m[0] - Math.sin(p.a * R) * ar, m[1] - Math.cos(p.a * R) * ar];
+      torso = `<path d="M${pt(J.h)}Q${pt(c)} ${pt(J.s)}" stroke="${S}" stroke-width="23"/>` + `<path d="M${pt(J.h)}L${pt(mix(J.h, mix(J.h, c, .5), .35))}" stroke="${K}" stroke-width="22"/>`;
+    }
+    const nk = line(J.s, mix(J.s, J.head, .7), 9, N), hd = `<circle cx="${f1(J.head[0])}" cy="${f1(J.head[1])}" r="11.5" fill="${N}"/>`;
+    if (p.lying) out.push(arm('F'), leg('F'), nk, torso, hd, leg('N'), arm('N'));
+    else if (front) out.push(p.armsBack ? arm('F') + arm('N') : '', leg('F'), leg('N'), nk, torso, hd, p.armsBack ? '' : arm('F') + arm('N'));
+    else out.push(arm('F'), leg('F'), nk, torso, hd, leg('N'), arm('N'));
+    return out.join('');
+  }
+  /* zone qui travaille */
+  function hot(list, p, J) {
+    return (list || []).map(z => {
+      const x = z.slice(-1), k = z.slice(0, -1);
+      if (k === 'gl') { const h = J['h' + x], d = p.front ? (x === 'N' ? -5 : 5) : 0; return `<circle cx="${f1(h[0] + d)}" cy="${f1(h[1] + (p.front ? 3 : 0))}" r="8.5" fill="${H}"/>`; }
+      if (k === 'th') return line(mix(J['h' + x], J['k' + x], .22), mix(J['h' + x], J['k' + x], .85), 9, H);
+      if (k === 'ca') return line(mix(J['k' + x], J['f' + x], .2), mix(J['k' + x], J['f' + x], .72), 7.5, H);
+      if (k === 'an') { const f = J['f' + x]; return `<circle cx="${f1(f[0])}" cy="${f1(f[1])}" r="7" fill="${H}"/>`; }
+      if (k === 'hf') { const h = J['h' + x]; return line([h[0] + 6, h[1] - 8], mix([h[0] + 6, h[1]], J['k' + x], .42), 8, H); }
+      if (z === 'core') return line(mix(J.h, J.s, .22), mix(J.h, J.s, .72), 9, H);
+      if (z === 'spine') { const c = J.mid || mix(J.h, J.s, .5); const q = [2 * c[0] - (J.h[0] + J.s[0]) / 2, 2 * c[1] - (J.h[1] + J.s[1]) / 2]; return `<path d="M${pt(mix(J.h, q, .3))}Q${pt(q)} ${pt(mix(J.s, q, .3))}" stroke="${H}" stroke-width="8"/>`; }
+      if (z === 'back') return line(mix(J.h, J.s, .55), mix(J.h, J.s, .95), 9, H);
+      if (z === 'low') return line(mix(J.h, J.s, .08), mix(J.h, J.s, .5), 9, H);
+      if (z === 'side') { const a = mix(J.hN, J.sN, .18), b = mix(J.hN, J.sN, .72); return line([a[0] - 1, a[1]], [b[0], b[1]], 8, H); }
+      return '';
+    }).join('');
+  }
+  /* décor */
+  const floor = (a = 8, b = 232, y = FL) => `<path d="M${a} ${y + 1.5}H${b}" stroke="${P}" stroke-width="3"/>`;
+  const wall = (x, side) => `<rect x="${side > 0 ? x : x - 12}" y="14" width="12" height="183" rx="3" fill="${P}"/>`;
+  const espF = (x, w = 48) => { let s = ''; for (let i = 0; i < 10; i++) s += `<path d="M${x} ${24 + i * 17.5}h${w}" stroke="var(--wood2)" stroke-width="5"/>`; return s + `<path d="M${x} 14V${FL}M${x + w} 14V${FL}" stroke="${W}" stroke-width="7"/>`; };
+  const espS = (x, d = -1) => { let s = ''; for (let i = 0; i < 10; i++) s += `<path d="M${x} ${24 + i * 17.5}h${d * 7}" stroke="var(--wood2)" stroke-width="6"/>`; return `<path d="M${x} 14V${FL}" stroke="${W}" stroke-width="8"/>` + s; };
+  const db = (p, ang = 0) => `<g transform="translate(${pt(p)}) rotate(${ang})"><path d="M-11 0H11" stroke="var(--iron)" stroke-width="4"/><path d="M-11 -7V7M11 -7V7" stroke="var(--iron)" stroke-width="7"/></g>`;
+  const dbEnd = p => `<g transform="translate(${pt(p)})"><circle r="9" fill="var(--iron)"/><circle r="3" fill="var(--card)"/></g>`;
+  const band = (a, b) => `<path d="M${pt(a)}L${pt(b)}" stroke="var(--band)" stroke-width="4"/>`;
+  const arrow = (d, c = H) => `<path d="${d}" stroke="${c}" stroke-width="3.5" marker-end="url(#ah)"/>`;
+  const dash = (a, b) => `<path d="M${pt(a)}L${pt(b)}" stroke="${H}" stroke-width="3" stroke-dasharray="1 7"/>`;
+
+  const Q = { h: [104, 148], a: 9, fN: [63, 189], fF: [63, 189], kN: -1, kF: -1, tN: 180, tF: 180, hN: [157, 190], hF: [157, 190], eN: 1, eF: 1 };
+  const LIE = { h: [120, 182], a: 180, hd: 180, fN: [160, 187], fF: [160, 187], kN: -1, kF: -1, hN: [120, 190], hF: [120, 190], eN: -1, eF: -1, lying: 1 };
+  const X = {
+    chatvache: { p: [{ ...Q, arch: 9, hd: -48 }, { ...Q, arch: -8, hd: 24 }], hot: ['spine'], bg: () => floor() },
+    bascule: { p: [{ ...LIE, arch: -5 }, { ...LIE, arch: 1.5 }], hot: ['low'], bg: () => floor(), fg: () => arrow('M92 160Q106 148 120 160') },
+    psoas: { p: [{ h: [103, 150], a: 90, fN: [52, 189], tN: 180, kN: -1, fF: [160, 187], kF: -1, hN: [140, 140], hF: [140, 140], eN: -1, eF: -1 }, { h: [115, 153], a: 93, fN: [52, 189], tN: 180, kN: -1, fF: [160, 187], kF: -1, hN: [146, 142], hF: [146, 142], eN: -1, eF: -1 }], hot: ['hfN'], bg: () => floor(), fg: () => arrow('M62 128H82') },
+    lateral: { p: [{ front: 1, h: [112, 103.5], hw: 9, sw: 17, a: 90, fN: [100, 187], fF: [124, 187], kN: 1, kF: -1, hN: [80, 14], hF: [147, 98], eN: 1, eF: 1 }, { front: 1, h: [109, 103.5], hw: 9, sw: 17, a: 66, arch: -5, fN: [100, 187], fF: [124, 187], kN: 1, kF: -1, hN: [162, 18], hF: [150, 108], eN: 1, eF: 1 }], hot: ['side'], bg: () => floor() },
+    hanche90: { p: [{ front: 1, h: [120, 178], hw: 9, sw: 17, a: 90, KN: [97, 146], KF: [143, 146], fN: [80, 187], fF: [160, 187], hN: [86, 178], hF: [154, 178], eN: 1, eF: -1, armsBack: 1 }, { front: 1, h: [120, 178], hw: 9, sw: 17, a: 90, KN: [118, 183], KF: [192, 176], fN: [80, 187], fF: [160, 188], hN: [86, 178], hF: [154, 178], eN: 1, eF: -1, armsBack: 1 }], hot: ['glF', 'glN'], bg: () => floor(), fg: () => arrow('M150 128Q182 126 194 150') },
+    figure4: { p: [{ ...LIE, h: [122, 182], KF: [120, 141], fF: [160, 139], tF: 90, KN: [146, 152], fN: [118, 138], tN: 200, hN: [118, 160], hF: [118, 160] }, { ...LIE, h: [122, 180], KF: [102, 144], fF: [142, 134], tF: 90, KN: [138, 146], fN: [101, 139], tN: 200, hN: [108, 163], hF: [108, 163] }], hot: ['glN'], bg: () => floor(), fg: () => arrow('M160 116H138') },
+    genoumur: { p: [{ h: [143, 114], a: 82, fN: [164, 187], fF: [106, 187], kN: -1, kF: -1, hN: [193, 74], hF: [193, 74], eN: 1, eF: 1 }, { h: [156, 128], a: 80, fN: [164, 187], fF: [106, 187], kN: -1, kF: -1, hN: [193, 74], hF: [193, 74], eN: 1, eF: 1 }], hot: ['caN'], bg: () => floor() + wall(200, 1), fg: () => `<path d="M154 203h12" stroke="${H}" stroke-width="4"/>` },
+    pont: { p: [{ ...LIE, h: [114, 182], fN: [150, 187], fF: [150, 187], hN: [114, 190], hF: [114, 190] }, { ...LIE, h: [110.5, 160], a: 205, fN: [150, 187], fF: [150, 187], hN: [114, 190], hF: [114, 190] }], hot: ['glN', 'thN'], bg: () => floor(), fg: () => arrow('M110 142V124') },
+    pont1: { p: [{ ...LIE, h: [114, 182], fN: [150, 187], fF: [193, 153], hN: [114, 190], hF: [114, 190], tF: 60 }, { ...LIE, h: [110.5, 160], a: 205, fN: [150, 187], fF: [187, 126], hN: [114, 190], hF: [114, 190], tF: 60 }], hot: ['glN', 'thN'], bg: () => floor() },
+    abduction: { p: [{ front: 1, h: [122, 178], hw: 7, tilt: -90, sw: 7, stilt: -90, a: 180, hd: 172, fN: [205, 172], fF: [205, 187], tN: -12, tF: -12, kN: 1, kF: 1, hN: [96, 190], hF: [38, 190], eN: -1, eF: 1, lying: 1 }, { front: 1, h: [122, 178], hw: 7, tilt: -90, sw: 7, stilt: -90, a: 180, hd: 172, fN: [193, 128], fF: [205, 187], tN: 12, tF: -12, kN: 1, kF: 1, hN: [96, 190], hF: [38, 190], eN: -1, eF: 1, lying: 1 }], hot: ['glN'], bg: () => floor(), fg: () => arrow('M214 160Q214 140 208 126') },
+    birddog: { p: [{ ...Q, hd: 5 }, { ...Q, hd: 5, hN: [208, 134], fF: [21, 146], tF: 200 }], hot: ['glF', 'low'], bg: () => floor() },
+    deadbug: { p: [{ ...LIE, h: [118, 182], KN: [116, 140], fN: [158, 138], tN: 80, KF: [120, 140], fF: [162, 138], tF: 80, hN: [66, 128], hF: [68, 128] }, { ...LIE, h: [118, 182], KN: [116, 140], fN: [158, 138], tN: 80, KF: [157, 166], fF: [198, 172], tF: 70, hN: [18, 160], hF: [68, 128] }], hot: ['core'], bg: () => floor() },
+    gainage: { p: [{ front: 1, h: [124, 185], hw: 5, tilt: -75, sw: 7, stilt: -75, a: 152, hd: 160, KN: [160, 186], KF: [162, 188], fN: [198, 187], fF: [196, 189], tN: 0, tF: 0, EF: [80, 189], hF: [54, 190], hN: [118, 176], eN: -1, lying: 1 }, { front: 1, h: [126, 172], hw: 5, tilt: -75, sw: 7, stilt: -75, a: 164, hd: 164, KN: [164, 183], KF: [165, 187], fN: [201, 187], fF: [199, 189], tN: 0, tF: 0, EF: [80, 189], hF: [54, 190], hN: [118, 162], eN: -1, lying: 1 }], hot: ['glF', 'core'], bg: () => floor(), fg: () => arrow('M126 148V130') },
+    equilibre: { p: [{ front: 1, h: [126, 103], hw: 9, sw: 17, a: 91, fN: [118, 187], kN: 1, KF: [140, 137], fF: [136, 171], hN: [70, 84], hF: [150, 98], eN: -1, eF: 1 }, { front: 1, h: [124, 103], hw: 9, sw: 17, a: 88.5, fN: [118, 187], kN: 1, KF: [139, 137], fF: [134, 171], hN: [70, 84], hF: [148, 98], eN: -1, eF: 1 }], hot: ['glN'], bg: () => floor() + espF(22) },
+    bassin: {
+      p: t => { const tl = -17 * (1 - t) + 3 * t, st = [117, 84.3], h = [st[0] + Math.cos(tl * R) * 12, st[1] - Math.sin(tl * R) * 12], hf = [st[0] + Math.cos(tl * R) * 24, st[1] - Math.sin(tl * R) * 24]; return { front: 1, h, tilt: tl, hw: 12, sw: 17, stilt: 0, a: 91, fN: [115, 168], kN: 1, fF: [hf[0] + 5, hf[1] + 83.7], kF: -1, hN: [70, 70], hF: [h[0] + 27, h[1] - 6], eN: -1, eF: 1 }; },
+      hot: ['glN'], bg: () => floor() + espF(22) + `<rect x="96" y="177" width="42" height="19" rx="3" fill="var(--wood2)"/>`,
+      fg: (t, J) => dash(mix(J.hN, J.hF, -.9), mix(J.hN, J.hF, 2.1)) + (t < .5 ? arrow('M176 96V114') : arrow('M176 114V96'))
+    },
+    chaise: { p: [{ h: [75, 118], a: 90, fN: [115, 187], fF: [115, 187], kN: -1, kF: -1, hN: [84, 119], hF: [84, 119], eN: 1, eF: 1 }, { h: [75, 130], a: 90, fN: [115, 187], fF: [115, 187], kN: -1, kF: -1, hN: [84, 131], hF: [84, 131], eN: 1, eF: 1 }], hot: ['thN'], bg: () => floor() + wall(62, -1) },
+    fente: { p: [{ h: [114, 113], a: 88, fN: [150, 187], fF: [76, 178], tF: -55, kN: -1, kF: -1, hN: [117, 114], hF: [117, 114], eN: 1, eF: 1 }, { h: [112, 145], a: 86, fN: [150, 187], fF: [76, 178], tF: -55, kN: -1, kF: -1, hN: [118, 146], hF: [118, 146], eN: 1, eF: 1 }], hot: ['thN', 'glN'], bg: () => floor(), fg: (t, J) => db([J.mN[0], J.mN[1] + 4]) },
+    sdt1: { p: [{ h: [118, 104], a: 88, hd: 88, fN: [122, 187], kN: -1, fF: [110, 184], kF: -1, tF: -40, hF: [122, 106], hN: [170, 78], eN: -1, eF: 1 }, { h: [106, 108], a: 14, hd: 20, fN: [122, 187], kN: -1, fF: [24, 112], kF: 1, tF: 250, hF: [158, 143], hN: [203, 108], eN: -1, eF: 1 }], hot: ['glN', 'thN'], bg: () => floor() + espS(212), fgF: (t, J) => db([J.mF[0], J.mF[1] + 4]) },
+    marchelat: { p: [{ front: 1, h: [112, 112], hw: 9, sw: 17, a: 90, KN: [98, 150], KF: [126, 150], fN: [98, 187], fF: [126, 187], hN: [95, 98], hF: [129, 98], eN: 1, eF: -1 }, { front: 1, h: [124, 116], hw: 9, sw: 17, a: 90, KN: [98, 152], KF: [156, 150], fN: [98, 187], fF: [160, 187], hN: [107, 102], hF: [141, 102], eN: 1, eF: -1 }], hot: ['glN', 'glF'], bg: () => floor(), fg: (t, J) => band(J.kN, J.kF) + arrow('M176 150H200') },
+    valise: { p: [{ front: 1, h: [120, 104], hw: 9, sw: 17, a: 90, fN: [111, 187], kN: 1, KF: [131, 143], fF: [131, 178], hN: [94, 102], hF: [146, 108], eN: 1, eF: -1 }, { front: 1, h: [120, 104], hw: 9, sw: 17, a: 90, KN: [109, 143], fN: [109, 178], fF: [129, 187], kF: -1, hN: [94, 102], hF: [146, 108], eN: 1, eF: -1 }], hot: ['core'], bg: () => floor(), fg: (t, J) => dbEnd([J.mF[0], J.mF[1] + 5]) + dash([84, 52], [156, 52]) },
+    rowing: { p: [{ h: [84, 114], a: 22, hd: 28, fN: [70, 187], kN: -1, fF: [112, 187], kF: -1, hN: [133, 147], eN: 1, hF: [184, 94], eF: 1 }, { h: [84, 114], a: 22, hd: 28, fN: [70, 187], kN: -1, fF: [112, 187], kF: -1, hN: [110, 120], eN: 1, hF: [184, 94], eF: 1 }], hot: ['back'], bg: () => floor() + espS(194), fg: (t, J) => db([J.mN[0], J.mN[1] + 3]) },
+    eversion: {
+      raw: t => {
+        const a = -16 + 40 * t;
+        return espF(14, 34) + `<path d="M150 18L144 104" stroke="${N}" stroke-width="34"/><path d="M147 58L144.500 92" stroke="${H}" stroke-width="13"/><g transform="rotate(${f1(-a)} 143 112)"><path d="M143 112L143 166" stroke="${N}" stroke-width="32"/><path d="M143 166L132 178M143 166L143 182M143 166L155 177" stroke="${N}" stroke-width="13"/><path d="M125 150H161" stroke="var(--band)" stroke-width="7"/></g>`
+          + band([51, 150], [143 + Math.sin(a * R) * 38 - Math.cos(a * R) * 18, 112 + Math.cos(a * R) * 38 + Math.sin(a * R) * 18]) + arrow('M170 186Q194 178 204 156');
+      }
+    }
+  };
+  function inner(id, t) {
+    const x = X[id]; if (!x) return '';
+    if (x.raw) return x.raw(t);
+    const p = typeof x.p === 'function' ? x.p(t) : mixP(x.p[0], x.p[1], t), J = joints(p);
+    return (x.bg ? x.bg(t, J) : '') + (x.fgF ? x.fgF(t, J) : '') + body(p, J) + hot(x.hot, p, J) + (x.fg ? x.fg(t, J) : '');
+  }
+  function mixP(a, b, t) { const o = {}; for (const k in b) o[k] = k in a ? mix(a[k], b[k], t) : b[k]; for (const k in a) if (!(k in o)) o[k] = a[k]; return o; }
+  const LOW = { chatvache: 96, bascule: 96, hanche90: 84, figure4: 96, pont: 96, pont1: 96, abduction: 96, birddog: 96, deadbug: 96, gainage: 96, psoas: 60 };
+  const grp = (id, t, mir) => mir ? `<g transform="translate(240 0) scale(-1 1)">${inner(id, t)}</g>` : inner(id, t);
+  const box = id => { const y = LOW[id] || 4; return `0 ${y} 240 ${208 - y}`; };
+  const svg = (id, t = 1, o = {}) => `<svg class="fig ${o.cls || ''}" viewBox="${o.full ? '0 4 240 204' : box(id)}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${grp(id, t, o.mir)}</svg>`;
+  const check = () => Object.keys(X).flatMap(id => X[id].raw ? [] : [0, .5, 1].flatMap(t => joints(typeof X[id].p === 'function' ? X[id].p(t) : mixP(X[id].p[0], X[id].p[1], t)).miss.map(m => `${id}@${t}: ${m}`)));
+  return { svg, grp, box, check, has: id => !!X[id], ids: Object.keys(X) };
+})();
+/* ---------- Exercices et programmes de départ ---------- */
+/* m: 't' = durée en secondes, 'r' = répétitions ; uni: se fait un côté après l'autre ; x: plafond de progression */
+const LIB = [
+  { id: 'chatvache', nom: 'Dos rond, dos creux', type: 'etir', mat: [], m: 't', v: 30, s: 1, r: 0, dyn: 6, cue: ['À quatre pattes, mains sous les épaules.', 'Alterne lentement dos rond et dos creux, petite amplitude.'] },
+  { id: 'bascule', nom: 'Bascule du bassin', type: 'etir', mat: [], m: 'r', v: 10, s: 1, r: 0, p: 4, cue: ['Sur le dos, pieds au sol.', 'Plaque doucement le bas du dos au sol, puis relâche.'] },
+  { id: 'psoas', nom: 'Étirement avant de hanche', type: 'etir', mat: [], uni: 1, m: 't', v: 30, d: 1, g: 1, r: 5, cue: ['Un genou au sol, dos droit, fesse serrée.', 'Avance le bassin sans creuser le dos.'], cote: 'genou au sol' },
+  { id: 'lateral', nom: 'Étirement latéral du dos', type: 'etir', mat: [], uni: 1, m: 't', v: 30, d: 1, g: 1, r: 5, cue: ['Debout, bras levé du côté à étirer.', 'Penche-toi du côté opposé, sans tourner le buste.'], cote: 'bras levé' },
+  { id: 'hanche90', nom: 'Rotation de hanche 90/90', type: 'etir', mat: [], m: 't', v: 60, s: 1, r: 0, dyn: 5, cue: ['Assis, mains derrière, pieds écartés.', 'Laisse tomber les deux genoux d’un côté, puis de l’autre.'] },
+  { id: 'figure4', nom: 'Étirement du fessier', type: 'etir', mat: [], uni: 1, m: 't', v: 30, d: 1, g: 1, r: 5, cue: ['Sur le dos, cheville posée sur l’autre genou.', 'Tire la cuisse vers toi, tête au sol.'], cote: 'jambe croisée' },
+  { id: 'genoumur', nom: 'Genou vers le mur', type: 'etir', mat: [], uni: 1, m: 'r', v: 10, d: 1, g: 1, r: 5, p: 3, cue: ['Avance le genou vers le mur.', 'Le talon reste collé au sol.'] },
+  { id: 'pont', nom: 'Pont fessier', type: 'muscu', mat: [], m: 't', v: 20, s: 2, r: 10, x: 45, cue: ['Sur le dos, pieds au sol, largeur du bassin.', 'Monte en serrant les fesses, sans creuser le dos.'] },
+  { id: 'pont1', nom: 'Pont sur une jambe', type: 'muscu', mat: [], uni: 1, m: 'r', v: 10, d: 2, g: 2, r: 20, p: 3, x: 12, cue: ['Un pied au sol, l’autre jambe tendue.', 'Monte le bassin sans le laisser tourner.'], cote: 'pied au sol' },
+  { id: 'abduction', nom: 'Lever de jambe sur le côté', type: 'muscu', mat: [], uni: 1, inv: 1, m: 'r', v: 15, d: 1, g: 1, r: 10, p: 3, x: 20, cue: ['Couché sur le côté, corps aligné.', 'Monte la jambe du dessus, pointe de pied vers l’avant.'], cote: 'jambe du dessus' },
+  { id: 'birddog', nom: 'Bras et jambe opposés', type: 'muscu', mat: [], uni: 1, m: 'r', v: 8, d: 1, g: 1, r: 5, p: 4, x: 12, cue: ['À quatre pattes, dos plat.', 'Tends un bras et la jambe opposée, sans bouger le bassin.'], cote: 'bras tendu' },
+  { id: 'deadbug', nom: 'Dead bug', type: 'muscu', mat: [], uni: 1, m: 'r', v: 8, d: 1, g: 1, r: 5, p: 4, x: 12, cue: ['Sur le dos, bas du dos plaqué au sol.', 'Éloigne un bras et la jambe opposée, puis reviens.'], cote: 'bras tendu' },
+  { id: 'gainage', nom: 'Gainage latéral sur les genoux', type: 'muscu', mat: [], uni: 1, m: 't', v: 20, d: 2, g: 1, r: 10, x: 45, souffle: 1, cue: ['Coude sous l’épaule, hanches alignées.', 'C’est la hanche du dessous qui travaille.'], cote: 'couché sur ce côté' },
+  { id: 'equilibre', nom: 'Équilibre sur une jambe', type: 'muscu', mat: ['espalier'], uni: 1, m: 't', v: 30, d: 2, g: 1, r: 10, x: 45, cue: ['Bassin horizontal, genou dans l’axe du pied.', 'Touche l’espalier dès que tu en as besoin.'], cote: 'jambe d’appui' },
+  { id: 'bassin', nom: 'Abaissement du bassin', type: 'muscu', mat: ['marche', 'espalier'], uni: 1, m: 'r', v: 8, d: 2, g: 1, r: 15, p: 4, x: 12, cue: ['Sur une marche basse, jambe d’appui tendue.', 'Laisse descendre l’autre hanche, puis remonte-la.'], cote: 'jambe d’appui' },
+  { id: 'chaise', nom: 'Chaise au mur', type: 'muscu', mat: [], m: 't', v: 45, s: 3, r: 30, x: 90, souffle: 1, cue: ['Dos au mur, hanches plus hautes que les genoux.', 'Souffle en continu. Si tu ne peux plus parler, remonte.'] },
+  { id: 'fente', nom: 'Fente sur place', type: 'muscu', mat: ['halteres'], uni: 1, charge: 1, m: 'r', v: 8, d: 2, g: 2, r: 30, p: 4, x: 10, c: 4, cue: ['Un pied devant, talon arrière levé.', 'Descends droit, puis pousse dans le pied avant.'], cote: 'jambe avant' },
+  { id: 'sdt1', nom: 'Soulevé de terre sur une jambe', type: 'muscu', mat: ['halteres', 'espalier'], uni: 1, charge: 1, m: 'r', v: 8, d: 2, g: 2, r: 30, p: 5, x: 8, c: 0, cue: ['Une main sur l’espalier, l’haltère dans la main opposée à la jambe d’appui.', 'Descends dos plat, bassin face au sol, puis remonte en soufflant.'], cote: 'jambe d’appui' },
+  { id: 'marchelat', nom: 'Marche latérale au câble', type: 'muscu', mat: ['cables'], uni: 1, inv: 1, m: 'r', v: 12, d: 2, g: 2, r: 15, p: 2, x: 16, cue: ['Câble aux genoux, jambes un peu fléchies.', 'Petits pas de côté, les genoux ne rentrent pas.'], cote: 'vers ce côté' },
+  { id: 'valise', nom: 'Marche de la valise', type: 'muscu', mat: ['halteres'], uni: 1, inv: 1, charge: 1, m: 't', v: 30, d: 2, g: 2, r: 15, x: 40, dyn: 1.6, c: 8, cue: ['Un seul haltère, marche lentement.', 'Garde les épaules à la même hauteur.'], cote: 'main chargée' },
+  { id: 'eversion', nom: 'Cheville vers l’extérieur', type: 'muscu', mat: ['cables', 'espalier'], uni: 1, inv: 1, m: 'r', v: 15, d: 2, g: 2, r: 10, p: 2, x: 20, cue: ['Assis, câble autour du pied, fixé vers l’intérieur.', 'Tourne le pied vers l’extérieur, le genou ne bouge pas.'] },
+  { id: 'rowing', nom: 'Rowing à un haltère', type: 'muscu', mat: ['halteres', 'espalier'], uni: 1, charge: 1, m: 'r', v: 10, d: 2, g: 2, r: 20, p: 3, x: 12, c: 8, cue: ['Une main sur l’espalier, dos plat.', 'Tire le coude vers la hanche, sans tourner le buste.'], cote: 'bras qui tire' }
+];
+const MATS = { halteres: 'Haltères', cables: 'Câbles de résistance', espalier: 'Espalier', marche: 'Marche basse et stable' };
+const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven', 'sam', 'dim'], JOURSL = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const matinBase = () => [
+  { e: 'chatvache', m: 't', v: 30, s: 1, r: 0 },
+  { e: 'psoas', m: 't', v: 15, d: 1, g: 1, r: 5 },
+  { e: 'genoumur', m: 'r', v: 10, d: 1, g: 1, r: 5, p: 3 },
+  { e: 'pont', m: 't', v: 20, s: 2, r: 10, x: 45 },
+  { e: 'gainage', m: 't', v: 20, d: 2, g: 1, r: 10, x: 45 },
+  { e: 'equilibre', m: 't', v: 30, d: 2, g: 1, r: 10, x: 45 },
+  { e: 'bassin', m: 'r', v: 8, d: 2, g: 1, r: 15, p: 4, x: 12 }
+];
+const PROGS0 = () => [
+  { id: 'matin', nom: 'Routine du matin', jours: [1, 3, 4], note: 'Pieds nus, près de l’espalier.', items: matinBase() },
+  { id: 'matinchaise', nom: 'Matin et chaise au mur', jours: [2, 5, 6], note: 'Pieds nus, près de l’espalier.', items: [...matinBase(), { e: 'chaise', m: 't', v: 45, s: 3, r: 30, x: 90 }] },
+  { id: 'flemme', nom: 'Jour de flemme', jours: [], court: 1, note: 'Ça compte comme une séance réussie.', items: [{ e: 'equilibre', m: 't', v: 30, d: 2, g: 1, r: 10, x: 45 }, { e: 'bassin', m: 'r', v: 8, d: 2, g: 1, r: 15, p: 4, x: 12 }] },
+  { id: 'soir', nom: 'Étirements du soir', jours: [], note: '', items: [{ e: 'psoas', m: 't', v: 30, d: 2, g: 2, r: 5 }, { e: 'lateral', m: 't', v: 30, d: 0, g: 2, r: 5 }, { e: 'hanche90', m: 't', v: 60, s: 1, r: 0 }, { e: 'figure4', m: 't', v: 30, d: 1, g: 1, r: 5 }] },
+  { id: 'muscu', nom: 'Muscu maison', jours: [], note: 'Prévue à partir de la semaine 3, mercredi et samedi.', items: [
+    { e: 'sdt1', m: 'r', v: 8, d: 3, g: 2, r: 30, p: 5, x: 8, c: 0 },
+    { e: 'fente', m: 'r', v: 8, d: 3, g: 2, r: 30, p: 4, x: 10, c: 4 },
+    { e: 'rowing', m: 'r', v: 10, d: 2, g: 2, r: 20, p: 3, x: 12, c: 8 },
+    { e: 'pont1', m: 'r', v: 10, d: 3, g: 2, r: 20, p: 3, x: 12 },
+    { e: 'marchelat', m: 'r', v: 12, d: 2, g: 2, r: 15, p: 2, x: 16 },
+    { e: 'valise', m: 't', v: 30, d: 2, g: 2, r: 15, x: 40, c: 8 },
+    { e: 'gainage', m: 't', v: 20, d: 2, g: 1, r: 10, x: 45 },
+    { e: 'eversion', m: 'r', v: 15, d: 2, g: 2, r: 10, p: 2, x: 20 }] }
+];
+/* ---------- Outils ---------- */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const num = (v, d, a, b) => { const n = typeof v === 'string' ? parseFloat(v.replace(',', '.')) : v; return typeof n === 'number' && isFinite(n) ? clamp(Math.round(n * 10) / 10, a, b) : d; };
+const int = (v, d, a, b) => Math.round(num(v, d, a, b));
+const clone = o => JSON.parse(JSON.stringify(o));
+const REDUCED = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const I = {
+  close: 'M6 6l12 12M18 6L6 18', up: 'M6 14l6-6 6 6', down: 'M6 10l6 6 6-6', prev: 'M17 6l-8 6 8 6zM7 6v12', next: 'M7 6l8 6-8 6zM17 6v12', right: 'M9 6l6 6-6 6', left: 'M15 6l-6 6 6 6',
+  vol: 'M5 9.500v5h3l4 3.500v-12l-4 3.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11', mute: 'M5 9.500v5h3l4 3.500v-12l-4 3.500zM16 10l5 5M21 10l-5 5', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', plus: 'M12 5v14M5 12h14'
+};
+const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
+const icPlay = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>', icPause = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg>';
+
+/* ---------- Données (gardées sur le téléphone) ---------- */
+const CLE = 'espalier.v1';
+const regl0 = { voix: true, bips: true, prep: 10, voixNom: '', hmin: 2, hmax: 10, hpas: 2, consignes: 'Pas de crunchs, pas de sauts, pas de charge lourde sur le dos.\nCôté droit moins stable : commencer par lui, avec une série de plus.\nObjectif : stabilité et souplesse, muscle au strict minimum.' };
+const etat0 = () => ({ v: 1, mats: Object.entries(MATS).map(([id, nom]) => ({ id, nom, on: true })), regl: { ...regl0 }, persos: [], progs: PROGS0(), hist: [], suites: {}, cours: null });
+let S, stockOK = true;
+const PHOTO = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const txt = (s, n) => String(s == null ? '' : s).slice(0, n);
+function normEx(x) {
+  if (!x || typeof x !== 'object' || !txt(x.nom, 60).trim()) return null;
+  const o = { id: /^[\w-]{1,40}$/.test(x.id) ? x.id : uid(), nom: txt(x.nom, 60).trim(), type: x.type === 'muscu' ? 'muscu' : 'etir', mat: Array.isArray(x.mat) ? x.mat.filter(m => /^[\w-]{1,40}$/.test(m)) : [], m: x.m === 'r' ? 'r' : 't', cue: (Array.isArray(x.cue) ? x.cue : [x.cue]).map(c => txt(c, 200).trim()).filter(Boolean).slice(0, 3), perso: 1 };
+  if (x.uni) o.uni = 1; if (x.charge) o.charge = 1; if (PHOTO.test(x.photo || '')) o.photo = x.photo;
+  return Object.assign(o, o.m === 't' ? { v: 30 } : { v: 10, p: 3 }, o.uni ? { d: 1, g: 1 } : { s: 1 }, { r: 10 });
+}
+const exs = () => [...LIB, ...S.persos], EX = id => LIB.find(e => e.id === id) || S.persos.find(e => e.id === id);
+function normItem(i, look = EX) {
+  const e = i && look(i.e); if (!e) return null;
+  const m = i.m === 'r' || i.m === 't' ? i.m : e.m, o = { e: e.id, m };
+  o.v = m === 't' ? int(i.v, 30, 5, 600) : int(i.v, 10, 1, 60);
+  if (e.uni) { o.d = int(i.d, 1, 0, 8); o.g = int(i.g, 1, 0, 8); if (!o.d && !o.g) o.d = 1; } else o.s = int(i.s, 1, 1, 8);
+  o.r = int(i.r, 10, 0, 300); if (m === 'r') o.p = num(i.p, 3, 1, 10);
+  if (e.charge) { o.c = num(i.c, 0, 0, 200); o.b = int(i.b, o.v, 1, 600); }
+  const x = int(i.x, 0, 0, 600); if (x) o.x = Math.max(x, o.v);
+  return o;
+}
+function normProg(p, look) {
+  if (!p || typeof p !== 'object') return null;
+  const items = (Array.isArray(p.items) ? p.items : []).slice(0, 40).map(i => normItem(i, look)).filter(Boolean);
+  const o = { id: /^[\w-]{1,40}$/.test(p.id) ? p.id : uid(), nom: txt(p.nom, 60).trim() || 'Mon programme', jours: [...new Set((Array.isArray(p.jours) ? p.jours : []).filter(j => j >= 1 && j <= 7))].sort(), note: txt(p.note, 240), items };
+  if (p.court) o.court = 1; return o;
+}
+function normEtat(d) {
+  if (!d || typeof d !== 'object' || !Array.isArray(d.progs)) return null;
+  const o = etat0();
+  if (Array.isArray(d.mats)) { o.mats = d.mats.filter(m => m && /^[\w-]{1,40}$/.test(m.id) && m.nom).map(m => ({ id: m.id, nom: txt(m.nom, 40), on: !!m.on })); for (const k in MATS) if (!o.mats.some(m => m.id === k)) o.mats.push({ id: k, nom: MATS[k], on: false }); }
+  const r = d.regl || {};
+  o.regl = { voix: r.voix !== false, bips: r.bips !== false, prep: int(r.prep, 10, 3, 60), voixNom: txt(r.voixNom, 120), hmin: num(r.hmin, 2, .5, 100), hmax: num(r.hmax, 10, 1, 200), hpas: num(r.hpas, 2, .5, 20), consignes: r.consignes == null ? regl0.consignes : txt(r.consignes, 1200) };
+  o.persos = (Array.isArray(d.persos) ? d.persos : []).map(normEx).filter(Boolean);
+  const look = id => LIB.find(e => e.id === id) || o.persos.find(e => e.id === id);
+  o.progs = d.progs.map(p => normProg(p, look)).filter(Boolean);
+  o.hist = (Array.isArray(d.hist) ? d.hist : []).filter(h => h && !isNaN(Date.parse(h.d))).map(h => ({ d: h.d, p: txt(h.p, 40), n: txt(h.n, 60), min: int(h.min, 0, 0, 600) })).slice(0, 300);
+  if (d.suites && typeof d.suites === 'object') for (const k in d.suites) if (/^[\w-]+\|[rt]$/.test(k)) o.suites[k] = int(d.suites[k], 0, 0, 9);
+  const c = d.cours; if (c && o.progs.some(p => p.id === c.p)) o.cours = { p: c.p, i: int(c.i, 0, 0, 2000), done: Array.isArray(c.done) ? c.done.filter(n => Number.isInteger(n)) : [], at: +c.at || 0, deb: +c.deb || +c.at || 0 };
+  return o;
+}
+function charge() { try { const s = localStorage.getItem(CLE); S = (s && normEtat(JSON.parse(s))) || etat0(); localStorage.setItem(CLE + '.t', '1'); } catch (e) { S = S || etat0(); stockOK = false; } }
+function garde() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) { if (stockOK) { stockOK = false; toast('Mémoire indisponible : tes changements ne sont pas gardés.'); } } }
+
+/* ---------- Textes ---------- */
+const s1 = (n, a, b) => n + ' ' + (n > 1 ? b || a + 's' : a);
+const fnum = n => String(n).replace('.', ',');
+const kg = i => i.c ? fnum(i.c) + ' kg' : 'sans poids';
+const nbS = (i, e) => e.uni ? i.d + i.g : i.s;
+const cible = i => i.m === 't' ? i.v + ' s' : i.v + ' rép.';
+function fmtItem(i) {
+  const e = EX(i.e); let a;
+  if (!e.uni) a = i.s > 1 ? `${i.s} × ${cible(i)}` : cible(i);
+  else if (i.d === i.g) a = (i.d > 1 ? `${i.d} × ` : '') + cible(i) + ' par côté';
+  else if (!i.g || !i.d) a = `${(i.d || i.g) > 1 ? (i.d || i.g) + ' × ' : ''}${cible(i)}, côté ${i.d ? 'droit' : 'gauche'}`;
+  else a = `${cible(i)}, droite × ${i.d}, gauche × ${i.g}`;
+  return a + (e.charge ? ', ' + kg(i) : '');
+}
+const durS = i => i.m === 't' ? i.v : i.v * i.p;
+const durI = i => { const e = EX(i.e), n = nbS(i, e); return S.regl.prep + n * durS(i) + (n - 1) * (e.uni ? Math.max(5, i.r) : i.r); };
+const durP = p => p.items.reduce((t, i) => t + durI(i), 0);
+const mins = s => s < 45 ? Math.round(s) + ' s' : Math.max(1, Math.round(s / 60)) + ' min';
+const manque = e => e.mat.filter(m => !S.mats.some(x => x.id === m && x.on));
+const matNom = m => (S.mats.find(x => x.id === m) || { nom: MATS[m] || m }).nom;
+const fmtJours = j => !j.length ? '' : j.length === 7 ? 'Tous les jours' : j.map(n => JOURS[n - 1]).join(', ').replace(/^./, c => c.toUpperCase());
+const auj = () => (new Date().getDay() + 6) % 7 + 1;
+const dayKey = d => { const x = new Date(d); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); };
+const faitAuj = p => S.hist.some(h => h.p === p.id && dayKey(h.d) === dayKey(Date.now()));
+const cls = e => e.type === 'etir' ? 'et' : '';
+/* « droite » : dessin d'origine, sauf exercices dessinés sur l'autre côté */
+const mir = (e, c) => c ? (c === 'g') !== !!e.inv : false;
+function pic(e, o = {}) {
+  if (e.photo) return `<img src="${e.photo}" alt="">`;
+  if (FIG.has(e.id)) return FIG.svg(e.id, o.t == null ? 1 : o.t, { cls: cls(e), mir: mir(e, o.c), full: o.full });
+  return `<svg class="fig ${cls(e)}" viewBox="0 0 240 204" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M70 40V170M170 40V170" stroke="var(--wood)" stroke-width="8"/><path d="M70 62H170M70 90H170M70 118H170M70 146H170" stroke="var(--hot)" stroke-width="7"/></svg>`;
+}
+const mix = p => `<div class="mix" aria-hidden="true">${p.items.map(i => `<i class="${EX(i.e).type === 'muscu' ? 'm' : ''}" style="flex:${Math.max(1, durI(i))}"></i>`).join('')}</div>`;
+
+/* ---------- Écrans ---------- */
+const ui = { tab: 'seances', page: null, ft: 'tous', fm: true, draft: null, sel: null, cl: { but: '', min: 20, type: 'mix' }, pre: null };
+const ICN = { seances: 'M7 3v18M17 3v18M7 7h10M7 12h10M7 17h10', exercices: 'M4 9v6M7 6.500v11M7 12h10M17 6.500v11M20 9v6', claude: 'M5 5h14v10h-7l-4 4v-4H5zM9 10h6', reglages: 'M4 8h9M17 8h3M4 16h3M11 16h9M15 5.500v5M9 13.500v5' };
+const NOMS = { seances: 'Séances', exercices: 'Exercices', claude: 'Claude', reglages: 'Réglages' };
+let lastKey = '';
+function render() {
+  const a = $('#app'), key = ui.page ? 'p:' + ui.page : ui.tab, y = scrollY;
+  a.className = ui.page ? 'page' : '';
+  a.innerHTML = ui.page === 'edit' ? vEdit() : ({ seances: vSeances, exercices: vExos, claude: vClaude, reglages: vRegl })[ui.tab]();
+  $('nav').style.display = ui.page ? 'none' : '';
+  $('nav').innerHTML = Object.keys(NOMS).map(k => `<button data-a="tab" data-v="${k}" ${k === ui.tab ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICN[k]}"/></svg>${NOMS[k]}</button>`).join('');
+  scrollTo(0, key === lastKey ? y : 0); lastKey = key;
+}
+const installable = () => { try { return location.protocol.startsWith('http') && top === self && !navigator.standalone && !matchMedia('(display-mode:standalone)').matches; } catch (e) { return false; } };
+function vSeances() {
+  const j = auj(), pj = S.progs.filter(p => p.jours.includes(j) && p.items.length), court = S.progs.find(p => p.court && p.items.length);
+  const c = S.cours && Date.now() - S.cours.at < 3 * 36e5 ? S.progs.find(p => p.id === S.cours.p) : null;
+  const d = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  return `<div class="head"><h1>${esc(d.charAt(0).toUpperCase() + d.slice(1))}</h1></div>
+  ${!stockOK ? '<p class="note">Ceci est un aperçu : tes changements ne seront pas gardés. Installe l’app pour les conserver.</p>' : installable() ? '<p class="note">Pour installer l’app : bouton <b>Partager</b> de Safari, puis <b>Sur l’écran d’accueil</b>.</p>' : ''}
+  ${c ? `<div class="note"><b>${esc(c.nom)}</b> n’est pas terminée.<div style="display:flex;gap:18px"><button class="link" data-a="reprendre">Reprendre</button><button class="link" data-a="oublier">Oublier</button></div></div>` : ''}
+  ${pj.length ? pj.map(p => vToday(p)).join('') : `<div class="today"><div class="in" style="padding-top:18px"><h2>Rien de prévu aujourd’hui</h2><p class="mut">Lance un programme ci-dessous, ou attribue-lui des jours en l’ouvrant.</p></div></div>`}
+  ${court && !(pj.length && pj.every(faitAuj)) ? `<button class="btn sec2 w" data-a="start" data-v="${esc(court.id)}">Version courte, ${mins(durP(court))}</button>` : ''}
+  <div class="sec"><h2>Mes programmes</h2><button class="link" data-a="neuf">Nouveau</button></div>
+  <div class="list">${S.progs.map(p => `<button class="row" data-a="ouvre" data-v="${esc(p.id)}"><span class="g"><b>${esc(p.nom)}</b><span class="mut sm">${p.items.length ? s1(p.items.length, 'exercice') + ', ' + mins(durP(p)) : 'Vide'}${p.jours.length ? '. ' + fmtJours(p.jours) : ''}</span></span><span class="ic mut">${ic('right')}</span></button>`).join('') || '<p class="mut" style="padding:18px">Aucun programme. Crée le premier avec « Nouveau ».</p>'}</div>
+  <div style="margin-top:14px"><button class="btn sec2 w" data-a="tab" data-v="claude">Créer un programme avec Claude</button></div>`;
+}
+const vToday = p => `<div class="today"><div class="strip" aria-hidden="true">${p.items.map(i => `<div>${pic(EX(i.e), { c: EX(i.e).uni ? 'd' : '', full: 1 })}</div>`).join('')}</div>
+  <div class="in"><div><h2>${esc(p.nom)}</h2><p class="mut sm">${s1(p.items.length, 'exercice')}, ${mins(durP(p))}${faitAuj(p) ? '. <b>Fait aujourd’hui</b>' : ''}</p></div>${mix(p)}<button class="btn w" data-a="start" data-v="${esc(p.id)}">${faitAuj(p) ? 'Refaire' : 'Commencer'}</button></div></div>`;
+function vExos() {
+  const l = exs().filter(e => (ui.ft === 'tous' || e.type === ui.ft) && (!ui.fm || !manque(e).length));
+  return `<div class="head"><h1>Exercices</h1><button class="link" data-a="exneuf">Ajouter</button></div>${filtres()}
+  <div class="grid" style="margin-top:14px">${l.map(e => `<button class="ex ${manque(e).length ? 'off' : ''}" data-a="exo" data-v="${esc(e.id)}"><div class="pic">${pic(e, { c: e.uni ? 'd' : '', full: 1 })}</div><b>${esc(e.nom)}</b><span class="tag ${e.type === 'muscu' ? 'm' : ''}">${e.type === 'muscu' ? 'Muscu' : 'Étirement'}</span></button>`).join('')}</div>
+  ${l.length ? '' : '<p class="mut">Aucun exercice avec ces filtres.</p>'}`;
+}
+const filtres = () => `<div class="chips">${[['tous', 'Tous'], ['etir', 'Étirements'], ['muscu', 'Muscu']].map(([k, n]) => `<button class="chip" data-a="ft" data-v="${k}" aria-pressed="${ui.ft === k}">${n}</button>`).join('')}<button class="chip" data-a="fm" aria-pressed="${ui.fm}">Avec mon matériel</button></div>`;
+function vEdit() {
+  const p = ui.draft;
+  return `<div class="head"><h1>${ui.isNew ? 'Nouveau programme' : 'Programme'}</h1><button class="ic" data-a="fermer" aria-label="Fermer">${ic('close')}</button></div>
+  <label class="f" style="margin-top:0">Nom<input type="text" id="pnom" maxlength="60" value="${esc(p.nom)}" placeholder="Ex. : Muscu du mercredi" autocomplete="off"></label>
+  <div class="f" style="margin-top:16px"><p style="font-weight:640;margin-bottom:6px">Jours prévus</p><div class="days">${JOURS.map((n, i) => `<button class="chip" data-a="jour" data-v="${i + 1}" aria-pressed="${p.jours.includes(i + 1)}" aria-label="${JOURSL[i]}">${n}</button>`).join('')}</div></div>
+  <div class="sec"><h2>${p.items.length ? s1(p.items.length, 'exercice') + ', ' + mins(durP(p)) : 'Exercices'}</h2><button class="link" data-a="choisir">Ajouter</button></div>
+  ${p.items.length ? mix(p) + '<div class="list" style="margin-top:12px">' + p.items.map((i, k) => { const e = EX(i.e); return `<div class="row" style="padding:8px 4px 8px 10px"><button class="g" style="display:flex;gap:10px;align-items:center" data-a="item" data-v="${k}"><span class="thumb">${pic(e, { c: e.uni ? 'd' : '', full: 1 })}</span><span class="g"><b>${esc(e.nom)}</b><span class="mut sm">${esc(fmtItem(i))}${manque(e).length ? '. <span style="color:var(--muscu)">Matériel manquant</span>' : ''}</span></span></button><span style="display:flex"><button class="ic" style="width:40px" data-a="monte" data-v="${k}" ${k ? '' : 'disabled'} aria-label="Monter ${esc(e.nom)}">${ic('up')}</button><button class="ic" style="width:40px" data-a="descend" data-v="${k}" ${k < p.items.length - 1 ? '' : 'disabled'} aria-label="Descendre ${esc(e.nom)}">${ic('down')}</button></span></div>`; }).join('') + '</div>' : '<p class="mut">Ajoute des étirements et de la muscu dans l’ordre que tu veux.</p>'}
+  <label class="f">Note<input type="text" id="pnote" maxlength="240" value="${esc(p.note)}" autocomplete="off"></label>
+  <label class="step" style="margin-top:12px;border:0"><span>Proposer comme version courte à l’accueil</span><input type="checkbox" class="sw" role="switch" data-c="court" ${p.court ? 'checked' : ''}></label>
+  ${ui.isNew ? '' : `<div style="display:flex;gap:10px;margin-top:14px"><button class="btn sec2" style="flex:1" data-a="dupliquer">Dupliquer</button><button class="btn warn" style="flex:1" data-a="supprimer">Supprimer</button></div>`}
+  <div class="bar"><button class="btn sec2" data-a="sauver">Enregistrer</button><button class="btn" data-a="sauverstart" ${p.items.length ? '' : 'disabled'}>Commencer</button></div>`;
+}
+function vClaude() {
+  const c = ui.cl;
+  return `<div class="head"><h1>Demander à Claude</h1></div>
+  <p class="mut">L’app prépare la demande avec ton matériel, tes consignes et tes derniers réglages. Tu l’envoies à Claude, puis tu colles sa réponse ici.</p>
+  <label class="f">Ce que tu veux<textarea id="cbut" maxlength="600" placeholder="Ex. : 20 minutes pour les hanches, après une journée assis">${esc(c.but)}</textarea></label>
+  <div class="chips" style="margin-top:12px">${[['mix', 'Mélange'], ['etir', 'Étirements'], ['muscu', 'Muscu']].map(([k, n]) => `<button class="chip" data-a="ctype" data-v="${k}" aria-pressed="${c.type === k}">${n}</button>`).join('')}</div>
+  <div class="step" style="border:0"><span style="font-weight:640">Durée maximum</span>${stp('cmin', c.min + ' min')}</div>
+  <button class="btn w" data-a="copier">Copier la demande</button>
+  <a class="btn sec2 w" style="margin-top:10px" href="https://claude.ai/new" target="_blank" rel="noopener">Ouvrir Claude</a>
+  <div class="sec"><h2>Réponse de Claude</h2><button class="link" data-a="coller">Coller</button></div>
+  <textarea id="crep" aria-label="Réponse de Claude" placeholder="Colle ici toute la réponse de Claude" style="min-height:120px" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  <button class="btn w" style="margin-top:10px" data-a="lire">Créer le programme</button>
+  <div class="sec"><h2>Mes consignes</h2></div>
+  <textarea data-t="consignes" aria-label="Mes consignes" maxlength="1200" style="min-height:130px">${esc(S.regl.consignes)}</textarea>
+  <p class="mut sm" style="margin-top:6px">Ajoutées à chaque demande. Gardées seulement sur ton téléphone.</p>`;
+}
+const stp = (k, v) => `<span class="stp"><button data-a="moins" data-v="${k}" aria-label="Moins">−</button><output>${v}</output><button data-a="plus" data-v="${k}" aria-label="Plus">+</button></span>`;
+function vRegl() {
+  const r = S.regl, vx = voixFr();
+  const sw = (k, n) => `<label class="step"><span>${n}</span><input type="checkbox" class="sw" role="switch" data-c="${k}" ${r[k] ? 'checked' : ''}></label>`;
+  return `<div class="head"><h1>Réglages</h1></div>
+  ${installable() ? '<p class="note">Pour installer l’app : bouton <b>Partager</b> de Safari, puis <b>Sur l’écran d’accueil</b>.</p>' : ''}
+  <div class="sec" style="margin-top:0"><h2>Mon matériel</h2><button class="link" data-a="matneuf">Ajouter</button></div>
+  <div class="list" style="padding:0 14px">${S.mats.map(m => `<label class="step"><span>${esc(m.nom)}</span><span style="display:flex;align-items:center;gap:4px">${MATS[m.id] ? '' : `<button class="ic mut" data-a="matsup" data-v="${esc(m.id)}" aria-label="Supprimer ${esc(m.nom)}">${ic('trash')}</button>`}<input type="checkbox" class="sw" role="switch" data-m="${esc(m.id)}" ${m.on ? 'checked' : ''}></span></label>`).join('')}
+  <div class="step"><span>Haltère le plus léger</span>${stp('hmin', fnum(r.hmin) + ' kg')}</div><div class="step"><span>Haltère le plus lourd</span>${stp('hmax', fnum(r.hmax) + ' kg')}</div><div class="step"><span>Écart entre deux poids</span>${stp('hpas', fnum(r.hpas) + ' kg')}</div></div>
+  <div class="sec"><h2>Pendant la séance</h2><button class="link" data-a="test">Tester le son</button></div>
+  <div class="list" style="padding:0 14px">${sw('voix', 'Voix')}${sw('bips', 'Bips')}<div class="step"><span>Temps pour se placer</span>${stp('prep', r.prep + ' s')}</div>
+  ${vx.length > 1 ? `<label class="step"><span>Voix utilisée</span><select data-s="voixNom" style="width:auto;max-width:56%"><option value="">Automatique</option>${vx.map(v => `<option value="${esc(v.name)}" ${v.name === r.voixNom ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>` : ''}</div>
+  <p class="mut sm" style="margin-top:8px">Pas de bips ? Vérifie que l’iPhone n’est pas en mode silencieux.${'wakeLock' in navigator ? '' : ' Pour que l’écran reste allumé, règle le verrouillage automatique sur « Jamais » pendant la séance.'}</p>
+  <div class="sec"><h2>Sauvegarde</h2></div>
+  <p class="mut" style="margin-bottom:12px">Tout est gardé sur ce téléphone. Exporte une copie avant de supprimer l’app ou de changer d’iPhone.</p>
+  <div style="display:grid;gap:10px"><button class="btn w" data-a="export">Exporter une sauvegarde</button><button class="btn sec2 w" data-a="import">Importer une sauvegarde</button><button class="btn warn w" data-a="reset">Remettre les programmes d’origine</button></div>
+  <input type="file" id="fimp" accept=".json,application/json" hidden>
+  <p class="mut sm" style="margin-top:20px">Arrête un exercice s’il réveille une douleur. L’app ne remplace pas l’avis de ton médecin ou d’un kiné.</p>`;
+}
+
+/* ---------- Feuilles ---------- */
+const sheet = () => $('#sheet');
+let shAnim = 0;
+function ouvre(titre, corps) {
+  const d = sheet(); cancelAnimationFrame(shAnim);
+  d.innerHTML = `<div class="sh"><h2 id="sht">${esc(titre)}</h2><button class="ic" data-a="shclose" aria-label="Fermer">${ic('close')}</button></div><div class="sb">${corps}</div>`;
+  if (!d.open) d.showModal();
+}
+const ferme = () => { cancelAnimationFrame(shAnim); if (sheet().open) sheet().close(); };
+function confirme(titre, texte, oui, fn, warn) { ouvre(titre, `<p class="mut" style="margin-bottom:18px">${texte}</p><div style="display:grid;gap:10px"><button class="btn w ${warn ? 'warn' : ''}" data-a="oui">${esc(oui)}</button><button class="btn sec2 w" data-a="shclose">Annuler</button></div>`); ui.oui = fn; }
+let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2800); }
+
+const ease = x => .5 - .5 * Math.cos(2 * Math.PI * x);
+function animeDans(el, e, c) {
+  if (!FIG.has(e.id) || e.photo || REDUCED) return;
+  const g = el.querySelector('svg'), t0 = performance.now(), T = (e.dyn || e.p || 4) * 1000; let last = 0;
+  const f = n => { if (!g.isConnected) return; if (n - last > 30) { last = n; g.innerHTML = FIG.grp(e.id, ease(((n - t0) % T) / T), mir(e, c)); } shAnim = requestAnimationFrame(f); };
+  shAnim = requestAnimationFrame(f);
+}
+function shExo(id) {
+  const e = EX(id), mq = manque(e);
+  ouvre(e.nom, `<div id="xf" class="${cls(e)}" style="height:200px;background:var(--card);border-radius:18px;padding:8px">${pic(e, { c: e.uni ? 'd' : '' })}</div>
+  <ul style="padding-left:20px;display:grid;gap:6px;margin:16px 0">${e.cue.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+  <p class="mut sm" style="margin-bottom:16px">${e.mat.length ? 'Matériel : ' + e.mat.map(m => esc(matNom(m).toLowerCase())).join(', ') : 'Sans matériel'}${mq.length ? '. <span style="color:var(--muscu)">Il te manque : ' + mq.map(m => esc(matNom(m).toLowerCase())).join(', ') + '</span>' : ''}</p>
+  <p style="font-weight:640;margin-bottom:8px">Ajouter à un programme</p><div class="chips">${S.progs.map(p => `<button class="chip" data-a="exajout" data-v="${esc(p.id)}" data-e="${esc(e.id)}">${esc(p.nom)}</button>`).join('') || '<span class="mut">Crée d’abord un programme.</span>'}</div>
+  ${e.perso ? `<div style="display:flex;gap:10px;margin-top:18px"><button class="btn sec2" style="flex:1" data-a="exmod" data-v="${esc(e.id)}">Modifier</button><button class="btn warn" style="flex:1" data-a="exsup" data-v="${esc(e.id)}">Supprimer</button></div>` : ''}`);
+  animeDans($('#xf'), e, e.uni ? 'd' : '');
+}
+const defItem = e => normItem({ e: e.id, m: e.m, v: e.v, s: e.s, d: e.d, g: e.g, r: e.r, p: e.p, c: Math.min(e.c || 0, S.regl.hmax), x: e.x });
+function shChoix() {
+  ui.sel = ui.sel || []; const l = exs().filter(e => (ui.ft === 'tous' || e.type === ui.ft) && (!ui.fm || !manque(e).length)), y = $('.sb', sheet())?.scrollTop || 0, keep = sheet().open;
+  ouvre('Ajouter des exercices', filtres() + `<div class="list" style="margin:14px 0 84px;padding:0">${l.map(e => { const n = ui.sel.filter(x => x === e.id).length; return `<button class="row" data-a="pick" data-v="${esc(e.id)}" aria-pressed="${!!n}"><span class="thumb">${pic(e, { c: e.uni ? 'd' : '', full: 1 })}</span><span class="g"><b>${esc(e.nom)}</b><span class="tag ${e.type === 'muscu' ? 'm' : ''}">${e.type === 'muscu' ? 'Muscu' : 'Étirement'}</span></span><span class="chip" style="min-height:36px;min-width:44px;padding:0 10px;${n ? 'background:var(--ink);color:var(--bg)' : ''}">${n ? '✓' : '+'}</span></button>`; }).join('')}</div>
+  <div style="position:absolute;inset:auto 0 0;padding:12px 20px calc(env(safe-area-inset-bottom) + 12px);background:var(--bg);border-top:1px solid var(--line)"><button class="btn w" data-a="pickok" ${ui.sel.length ? '' : 'disabled'}>${ui.sel.length ? 'Ajouter ' + s1(ui.sel.length, 'exercice') : 'Choisis des exercices'}</button></div>`);
+  if (keep) $('.sb', sheet()).scrollTop = y;
+}
+function shItem(k) {
+  ui.it = k; const i = ui.draft.items[k], e = EX(i.e), t = i.m === 't', y = $('.sb', sheet())?.scrollTop || 0;
+  const L = (n, key, v) => `<div class="step"><span>${n}</span>${stp('i.' + key, v)}</div>`;
+  ouvre(e.nom, `<div class="chips" style="margin-bottom:12px"><button class="chip" data-a="imode" data-v="t" aria-pressed="${t}">Durée</button><button class="chip" data-a="imode" data-v="r" aria-pressed="${!t}">Répétitions</button></div>
+  <div class="list">${L(t ? 'Tenir' : 'Répétitions', 'v', t ? i.v + ' s' : i.v)}${t ? '' : L('Rythme', 'p', fnum(i.p) + ' s')}${e.uni ? L('Séries à droite', 'd', i.d) + L('Séries à gauche', 'g', i.g) : L('Séries', 's', i.s)}${e.charge ? L('Charge', 'c', kg(i)) : ''}${L('Repos entre les séries', 'r', i.r + ' s')}</div>
+  <div class="list" style="margin-top:12px"><label class="step"><span>Augmenter petit à petit</span><input type="checkbox" class="sw" role="switch" data-c="i.prog" ${i.x ? 'checked' : ''}></label>${i.x ? L('Ne pas dépasser', 'x', t ? i.x + ' s' : i.x) : ''}</div>
+  <p class="mut sm" style="margin:10px 2px 16px">${i.x ? `Après deux séances notées « Facile », l’app ajoute ${t ? '5 secondes' : '1 répétition'}${e.charge ? ', puis passe au poids suivant' : ''}. Après « Trop dur », elle redescend d’un cran.` : 'L’app garde toujours les mêmes réglages.'}</p>
+  <div style="display:flex;gap:10px"><button class="btn warn" style="flex:1" data-a="itemsup">Retirer</button><button class="btn" style="flex:1" data-a="shclose">OK</button></div>`);
+  $('.sb', sheet()).scrollTop = y;
+}
+function shPerso(id) {
+  const e = id ? EX(id) : { nom: '', type: 'etir', mat: [], m: 't', cue: [] }; ui.px = clone(e); ui.px.id = id || ''; dessPerso();
+}
+function dessPerso() {
+  const e = ui.px, y = $('.sb', sheet())?.scrollTop || 0;
+  const tg = (k, v, n, on) => `<button class="chip" data-a="px" data-v="${k}:${v}" aria-pressed="${on}">${esc(n)}</button>`;
+  ouvre(e.id ? 'Modifier l’exercice' : 'Mon exercice', `<label class="f" style="margin-top:4px">Nom<input type="text" id="pxn" maxlength="60" value="${esc(e.nom)}" autocomplete="off"></label>
+  <p style="font-weight:640;margin:16px 0 8px">Type</p><div class="chips">${tg('type', 'etir', 'Étirement', e.type === 'etir')}${tg('type', 'muscu', 'Muscu', e.type === 'muscu')}</div>
+  <p style="font-weight:640;margin:16px 0 8px">Mesure</p><div class="chips">${tg('m', 't', 'Durée', e.m === 't')}${tg('m', 'r', 'Répétitions', e.m === 'r')}${tg('uni', '1', 'Un côté à la fois', !!e.uni)}${tg('charge', '1', 'Avec du poids', !!e.charge)}</div>
+  <p style="font-weight:640;margin:16px 0 8px">Matériel</p><div class="chips">${S.mats.map(m => tg('mat', m.id, m.nom, e.mat.includes(m.id))).join('')}</div>
+  <label class="f">Consigne<textarea id="pxc" maxlength="200">${esc(e.cue.join('\n'))}</textarea></label>
+  <p style="font-weight:640;margin:16px 0 8px">Photo</p>${e.photo ? `<div style="height:150px;margin-bottom:10px"><img src="${e.photo}" alt="" style="height:100%;border-radius:14px"></div>` : ''}<button class="btn sec2 w" data-a="photo">${e.photo ? 'Changer la photo' : 'Ajouter une photo'}</button><input type="file" id="fpho" accept="image/*" hidden>
+  <button class="btn w" style="margin-top:18px" data-a="pxok">Enregistrer</button>`);
+  $('.sb', sheet()).scrollTop = y;
+}
+const lisPerso = () => { ui.px.nom = $('#pxn').value; ui.px.cue = $('#pxc').value.split('\n').map(s => s.trim()).filter(Boolean); };
+function photo(file) {
+  const u = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { const k = Math.min(1, 560 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ui.px.photo = c.toDataURL('image/jpeg', .72); dessPerso(); };
+  im.onerror = () => { URL.revokeObjectURL(u); toast('Cette image ne peut pas être lue.'); }; im.src = u;
+}
+
+/* ---------- Claude : demande et réponse ---------- */
+function demande() {
+  const c = ui.cl, r = S.regl, on = S.mats.filter(m => m.on), dispo = exs().filter(e => !manque(e).length && (c.type === 'mix' || e.type === c.type));
+  const vus = {}; S.progs.forEach(p => p.items.forEach(i => { if (EX(i.e) && !vus[i.e]) vus[i.e] = `${i.e} : ${fmtItem(i)}`; }));
+  return `Crée-moi un programme d’entraînement à la maison pour mon app.
+
+Ce que je veux : ${c.but.trim() || 'une séance équilibrée'}
+Type : ${{ mix: 'mélange d’étirements et de musculation', etir: 'étirements seulement', muscu: 'musculation seulement' }[c.type]}
+Durée maximum : ${c.min} minutes, repos compris
+Matériel : ${on.map(m => m.id === 'halteres' ? `haltères réglables de ${fnum(r.hmin)} à ${fnum(r.hmax)} kg, par ${fnum(r.hpas)} kg` : m.nom.toLowerCase()).join(', ') || 'aucun'}
+Mes consignes : ${r.consignes.trim() || 'aucune'}
+
+Mes réglages actuels :
+${Object.values(vus).join('\n') || 'aucun'}
+
+Exercices disponibles dans l’app (identifiant : nom) :
+${dispo.map(e => `${e.id} : ${e.nom}${e.uni ? ' (un côté à la fois)' : ''}${e.charge ? ' (avec poids)' : ''}`).join('\n')}
+
+Explique ton choix en deux ou trois phrases, puis donne un seul bloc de code JSON dans ce format exact :
+{"nom":"Nom court","jours":["mer","sam"],"note":"","exos":[{"id":"psoas","mode":"temps","valeur":30,"droite":2,"gauche":1,"repos":10},{"id":"fente","mode":"reps","valeur":8,"droite":3,"gauche":2,"repos":30,"rythme":4,"charge":4,"max":10},{"id":"pont","mode":"temps","valeur":20,"series":2,"repos":10,"max":45}],"nouveaux":[]}
+
+Règles du format :
+- "id" vient de la liste ci-dessus.
+- "valeur" est en secondes (mode "temps") ou en répétitions (mode "reps").
+- "droite" et "gauche" sont les séries de chaque côté. Pour les exercices sans côté, mets "series".
+- "repos" et "rythme" (durée d’une répétition) sont en secondes, "charge" en kg.
+- "max" est la limite de progression. Ne le mets pas pour les étirements.
+- "jours" utilise lun, mar, mer, jeu, ven, sam, dim, ou reste vide.
+- Si un exercice utile manque, ajoute-le dans "nouveaux" : {"id":"mon-exo","nom":"","type":"etirement","par_cote":true,"avec_poids":false,"consigne":""} (type "etirement" ou "muscu"), puis utilise son id dans "exos".`;
+}
+function lisReponse(t) {
+  const m = t.match(/```(?:json)?\s*([\s\S]*?)```/i); let s = m && m[1].includes('{') ? m[1] : t;
+  const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a < 0 || b <= a) throw 'Aucun programme trouvé. Colle toute la réponse de Claude, avec le bloc de code.';
+  s = s.slice(a, b + 1).replace(/[\u201C\u201D\u201E\u00AB\u00BB]/g, '"').replace(/\u00A0/g, ' ').replace(/,\s*([}\]])/g, '$1');
+  let j; try { j = JSON.parse(s); } catch (e) { throw 'Le bloc de code est incomplet ou abîmé. Copie-le à nouveau avec le bouton « Copier » de Claude.'; }
+  if (!Array.isArray(j.exos) || !j.exos.length) throw 'La réponse ne contient aucun exercice. Demande à Claude de respecter le format.';
+  const ids = {}, nv = [];
+  for (const n of Array.isArray(j.nouveaux) ? j.nouveaux.slice(0, 15) : []) {
+    const muscu = /muscu|renfo/i.test(n && n.type || ''), u = j.exos.find(x => x && x.id === (n && n.id)) || {};
+    const e = normEx({ nom: n && n.nom, type: muscu ? 'muscu' : 'etir', m: u.mode === 'reps' ? 'r' : 't', uni: n && n.par_cote, charge: n && n.avec_poids, cue: n && n.consigne, id: uid() });
+    if (e && n.id != null) { const old = S.persos.find(p => p.nom.toLowerCase() === e.nom.toLowerCase()); if (old) ids[n.id] = old; else { ids[n.id] = e; nv.push(e); } }
+  }
+  const look = id => EX(id) || nv.find(e => e.id === id), items = [], inconnus = [];
+  for (const x of j.exos.slice(0, 40)) {
+    const e = x && (ids[x.id] || EX(x.id)); if (!e) { inconnus.push(txt(x && x.id, 40) || '?'); continue; }
+    const se = x.series == null ? 1 : x.series, c = Math.min(num(x.charge, 0, 0, 200), S.regl.hmax);
+    const i = normItem({ e: e.id, m: x.mode === 'reps' ? 'r' : x.mode === 'temps' ? 't' : e.m, v: x.valeur, s: x.series == null ? Math.max(x.droite || 0, x.gauche || 0) || 1 : x.series, d: x.droite == null ? se : x.droite, g: x.gauche == null ? se : x.gauche, r: x.repos, p: x.rythme, c, x: x.max }, look);
+    if (i) items.push(i);
+  }
+  if (!items.length) throw 'Aucun exercice reconnu. Demande à Claude d’utiliser les identifiants de la liste.';
+  const jr = (Array.isArray(j.jours) ? j.jours : []).map(d => JOURS.indexOf(String(d).toLowerCase().slice(0, 3)) + 1).filter(Boolean);
+  return { prog: normProg({ id: uid(), nom: j.nom, jours: jr, note: j.note, items }, look), nv, inconnus };
+}
+function shApercu(r) {
+  ui.pre = r; const l = id => EX(id) || r.nv.find(e => e.id === id), p = r.prog, old = S.persos; S.persos = [...old, ...r.nv];
+  ouvre(p.nom, `<p class="mut">${s1(p.items.length, 'exercice')}, ${mins(durP(p))}${p.jours.length ? '. ' + fmtJours(p.jours) : ''}</p>
+  ${r.nv.length ? `<p class="note" style="margin-top:12px">${r.nv.length > 1 ? 'Nouveaux exercices, sans schéma' : 'Nouvel exercice, sans schéma'} : ${r.nv.map(e => esc(e.nom)).join(', ')}. Tu pourras ajouter une photo.</p>` : ''}
+  ${r.inconnus.length ? `<p class="note r" style="margin-top:12px">Ignoré, car inconnu de l’app : ${r.inconnus.map(esc).join(', ')}.</p>` : ''}
+  <div class="list" style="margin:14px 0;padding:0">${p.items.map(i => { const e = l(i.e); return `<div class="row"><span class="thumb">${pic(e, { c: e.uni ? 'd' : '', full: 1 })}</span><span class="g"><b>${esc(e.nom)}</b><span class="mut sm">${esc(fmtItem(i))}</span></span></div>`; }).join('')}</div>
+  <button class="btn w" data-a="preok">Ajouter ce programme</button>`);
+  S.persos = old;
+}
+
+/* ---------- Son ---------- */
+let AC, U; const voixFr = () => { try { return speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)); } catch (e) { return []; } };
+function sonOK() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== 'running') AC.resume(); } catch (e) { } }
+function bip(f = 660, d = .09, v = .22) { if (!S.regl.bips || !AC) return; try { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + d + .02); } catch (e) { } }
+function dis(t) {
+  if (!S.regl.voix || !t || !('speechSynthesis' in window)) return;
+  try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); U = new SpeechSynthesisUtterance(t); U.lang = 'fr-FR'; U.rate = 1.05; const l = voixFr(), v = l.find(x => x.name === S.regl.voixNom) || l.find(x => x.lang === 'fr-FR') || l[0]; if (v) U.voice = v; speechSynthesis.speak(U); } catch (e) { }
+}
+let WL; async function eveil(on) { try { if (on) { if ('wakeLock' in navigator && (!WL || WL.released)) WL = await navigator.wakeLock.request('screen'); } else if (WL) { await WL.release(); WL = null; } } catch (e) { } }
+
+/* ---------- Séance ---------- */
+let P = null, raf = 0;
+function etapes(p) {
+  const st = [];
+  p.items.forEach((it, i) => {
+    const e = EX(it.e), l = []; let d = it.d || 0, g = it.g || 0;
+    if (e.uni) { let k = d >= g ? 'd' : 'g'; const n = { d: 0, g: 0 }; while (d + g) { if (k === 'd' && !d) k = 'g'; if (k === 'g' && !g) k = 'd'; k === 'd' ? d-- : g--; l.push({ c: k, n: ++n[k], N: it[k] }); k = k === 'd' ? 'g' : 'd'; } }
+    else for (let n = 1; n <= it.s; n++) l.push({ c: '', n, N: it.s });
+    l.forEach((s, j) => {
+      if (!j) st.push({ k: 'prep', i, dur: S.regl.prep, c: s.c });
+      else { const r = s.c !== l[j - 1].c ? Math.max(5, it.r) : it.r; if (r) st.push({ k: 'repos', i, dur: r, c: s.c, ch: s.c !== l[j - 1].c }); }
+      st.push({ k: 'travail', i, ...s });
+    });
+  });
+  return st;
+}
+function lance(id, re) {
+  const p = S.progs.find(x => x.id === id); if (!p || !p.items.length) return;
+  sonOK(); ferme(); const prog = clone(p), st = etapes(prog);
+  P = { prog, st, x: re ? clamp(re.i, 0, st.length - 1) : 0, el: 0, on: true, last: 0, done: new Set(re ? re.done : []), deb: re ? re.deb : Date.now(), fig: '', lf: 0 };
+  $('#play').innerHTML = `<div class="ptop"><button class="ic" data-a="quitter" aria-label="Arrêter la séance">${ic('close')}</button><div class="t"></div><button class="ic" data-a="son" aria-label="Couper ou remettre la voix"></button></div>
+  <div class="pmid"><div class="lad" aria-hidden="true">${prog.items.map(() => '<i></i>').join('')}</div><div class="pfig"></div></div>
+  <div class="pinf"><p class="k"></p><h2></h2><span class="cote"></span><div class="big" aria-live="off"></div><div class="pbar"><i></i></div><p class="cue"></p></div>
+  <div class="adj"></div><div class="ctl"><button class="ic" data-a="pprev" aria-label="Précédent">${ic('prev')}</button><button class="ic pp" data-a="pp"></button><button class="ic" data-a="pnext" aria-label="Suivant">${ic('next')}</button></div>`;
+  $('#play').classList.add('on'); document.body.style.overflow = 'hidden'; eveil(true); entre(); cancelAnimationFrame(raf); P.last = performance.now(); raf = requestAnimationFrame(tic);
+}
+const dureeE = s => s.k === 'travail' ? durS(P.prog.items[s.i]) : s.dur;
+const coteT = s => s.c ? 'Côté ' + (s.c === 'd' ? 'droit' : 'gauche') : '';
+function entre(pre = '') {
+  const s = P.st[P.x], it = P.prog.items[s.i], e = EX(it.e), el = $('#play'), n = P.st.slice(P.x).find(z => z.k === 'travail') || s;
+  P.el = 0; el.className = 'on ' + s.k + ' ' + cls(e);
+  $('.t', el).textContent = `Exercice ${s.i + 1} sur ${P.prog.items.length}`;
+  $('.k', el).textContent = s.k === 'prep' ? 'Prépare-toi' : s.k === 'repos' ? (s.ch ? 'Change de côté' : 'Repos') : (n.N > 1 ? `Série ${n.n} sur ${n.N}` : '\u00a0');
+  $('h2', el).textContent = e.nom;
+  $('.cote', el).textContent = [coteT(n) + (n.c && e.cote ? ' (' + e.cote + ')' : ''), s.k !== 'travail' ? cible(it) : '', e.charge ? kg(it) : ''].filter(Boolean).join(' · ');
+  $('.cue', el).textContent = e.cue[s.k === 'travail' ? Math.min(1, e.cue.length - 1) : 0] || '';
+  adj(); boutons();
+  P.fig = e; $('.pfig', el).innerHTML = pic(e, { c: n.c, t: 0 }); P.svg = e.photo ? null : FIG.has(e.id) ? $('.pfig svg', el) : null; P.cote = n.c;
+  const kgs = it.c ? `, ${fnum(it.c)} kilos` : '', quoi = it.m === 't' ? `${it.v} secondes` : `${it.v} répétitions`;
+  if (s.k === 'prep') dis(`${pre}${e.nom}. ${n.c ? coteT(n) + ', ' : ''}${quoi}${kgs}.`);
+  else if (s.k === 'repos') dis(pre + (s.ch ? `Change de côté.` : `Repos, ${s.dur} secondes.`));
+  else { bip(990, .22, .28); if (it.m === 't' && pre) dis(pre); }
+  S.cours = { p: P.prog.id, i: P.x, done: [...P.done], at: Date.now(), deb: P.deb }; garde(); peint(true);
+}
+function adj() {
+  const s = P.st[P.x], it = P.prog.items[s.i], a = $('#play .adj');
+  a.innerHTML = s.k !== 'travail' ? `<button class="chip" data-a="plus15">+ 15 s</button>` : it.m === 'r' ? `<span class="mut sm" style="margin-right:6px">Rythme</span>${stp('ptempo', fnum(it.p) + ' s')}` : '';
+}
+function boutons() { const b = $('#play .pp'); b.innerHTML = P.on ? icPause : icPlay; b.setAttribute('aria-label', P.on ? 'Pause' : 'Reprendre'); $('#play [data-a=son]').innerHTML = ic(S.regl.voix ? 'vol' : 'mute'); }
+function tic(now) {
+  if (!P || P.fin) return; raf = requestAnimationFrame(tic);
+  const dt = Math.min((now - P.last) / 1000, .5); P.last = now; if (!P.on) return;
+  const s = P.st[P.x], it = P.prog.items[s.i], a = P.el, D = dureeE(s), b = P.el = a + Math.max(0, dt), pass = x => x > 0 && a < x && b >= x, reps = s.k === 'travail' && it.m === 'r';
+  if (reps) { const r0 = Math.floor(a / it.p), r1 = Math.floor(b / it.p); if (r1 > r0 && r1 < it.v) { dis(String(r1)); bip(520, .06, .14); } }
+  else {
+    for (const k of [3, 2, 1]) if (D > k + .5 && pass(D - k)) bip(620, .09, .22);
+    if (s.k === 'travail') { if (EX(it.e).souffle && D >= 16 && pass(D / 2)) dis('Respire'); else if (D >= 30 && pass(D - 10)) dis('Encore 10 secondes'); }
+  }
+  if (b >= D) return suivant(true, reps ? it.v + '. ' : '');
+  peint();
+}
+function suivant(naturel, pre) {
+  const s = P.st[P.x]; if (naturel && s.k === 'travail') { P.done.add(s.i); bip(780, .3, .26); }
+  if (P.x >= P.st.length - 1) return bilan(); P.x++; entre(pre);
+}
+function peint(force) {
+  const s = P.st[P.x], it = P.prog.items[s.i], e = P.fig, el = $('#play'), D = dureeE(s), reps = s.k === 'travail' && it.m === 'r';
+  const h = reps ? `${Math.min(it.v, Math.floor(P.el / it.p) + 1)}<small>/ ${it.v}</small>` : `${Math.max(0, Math.ceil(D - P.el - .001))}<small>s</small>`;
+  if (h !== P.h || force) { P.h = h; $('.big', el).innerHTML = h; }
+  $('.pbar i', el).style.transform = `scaleX(${clamp(P.el / D, 0, 1)})`;
+  const now = P.st.filter(z => z.i === s.i), pc = now.indexOf(s) / now.length * 100;
+  if (force) $$('.lad i', el).forEach((n, i) => { n.className = i < s.i ? 'ok' : i === s.i ? 'now' : ''; n.style.setProperty('--pc', pc + '%'); });
+  const t = performance.now(); if (!P.svg || (!force && t - P.lf < 32)) return; P.lf = t;
+  let a;
+  if (REDUCED) a = 1;
+  else if (reps) a = ease((P.el % it.p) / it.p);
+  else if (s.k === 'travail' && !e.dyn) a = P.el < 1.4 ? .5 - .5 * Math.cos(Math.PI * P.el / 1.4) : 1 - .035 * ease(((P.el - 1.4) % 4) / 4);
+  else { const T = e.dyn || 4; a = ease((P.el % T) / T); }
+  P.svg.innerHTML = FIG.grp(e.id, a, mir(e, P.cote));
+}
+function pause(v) { if (!P || P.fin) return; P.on = v == null ? !P.on : v; P.last = performance.now(); if (P.on) { sonOK(); eveil(true); } else { try { speechSynthesis.cancel(); } catch (e) { } } boutons(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(false); else if (P && !P.fin) eveil(true); });
+function sortie() { cancelAnimationFrame(raf); P = null; eveil(false); try { speechSynthesis.cancel(); } catch (e) { } $('#play').className = ''; $('#play').innerHTML = ''; document.body.style.overflow = ''; render(); }
+
+/* ---------- Bilan et progression ---------- */
+function bilan() {
+  P.fin = true; cancelAnimationFrame(raf); eveil(false); bip(880, .5, .28); if (P.done.size) dis('Séance terminée. Bravo.');
+  if (!P.done.size) { S.cours = null; garde(); return sortie(); }
+  P.notes = {}; P.mal = 'non'; [...P.done].forEach(i => { if (P.prog.items[i].x) P.notes[i] = 'bien'; }); vBilan();
+}
+function vBilan() {
+  const el = $('#play'), y = $('.bilan', el)?.scrollTop || 0; el.className = 'on prep';
+  const k = Object.keys(P.notes), seg = (a, l, v) => `<div class="seg">${l.map(([x, n]) => `<button class="chip" data-a="${a}" data-v="${x}" aria-pressed="${v === x.split(':').pop()}">${n}</button>`).join('')}</div>`;
+  el.innerHTML = `<div class="bilan"><h1 style="margin:14px 0 6px">Séance terminée</h1><p class="mut">${esc(P.prog.nom)}, ${s1(P.done.size, 'exercice')}, ${mins((Date.now() - P.deb) / 1000)}.</p>
+  <div style="margin-top:22px"><h2>Une douleur pendant la séance ?</h2>${seg('mal', [['non', 'Non'], ['peu', 'Un peu'], ['oui', 'Oui']], P.mal)}</div>
+  ${k.length ? `<h2 style="margin-top:26px">C’était comment ?</h2><p class="mut sm" style="margin:4px 0 8px">Deux « Facile » de suite font monter l’exercice d’un cran.</p>${k.map(i => { const it = P.prog.items[i]; return `<div class="rate"><b>${esc(EX(it.e).nom)}</b> <span class="mut sm">${esc(fmtItem(it))}</span>${seg('note', [[i + ':facile', 'Facile'], [i + ':bien', 'Bien'], [i + ':dur', 'Trop dur']], P.notes[i])}</div>`; }).join('')}` : ''}</div>
+  <button class="btn w" data-a="bilanok" style="max-width:560px;margin:8px auto 0">Enregistrer</button>`;
+  $('.bilan', el).scrollTop = y;
+}
+function cran(it, sens) {
+  const e = EX(it.e), n = clone(it), pas = it.m === 't' ? 5 : 1, r = S.regl, base = it.b || it.v;
+  if (sens > 0) {
+    if (it.v < it.x) n.v = Math.min(it.x, it.v + pas);
+    else if (e.charge && it.c < r.hmax) { n.c = it.c ? Math.min(r.hmax, Math.round((it.c + r.hpas) * 10) / 10) : r.hmin; n.v = Math.min(base, it.v); }
+    else return null;
+  } else {
+    if (e.charge && it.c && it.v <= base) n.c = it.c - r.hpas < r.hmin ? 0 : Math.round((it.c - r.hpas) * 10) / 10;
+    else { const min = it.m === 't' ? 10 : 4; if (it.v <= min) return null; n.v = Math.max(min, it.v - pas); if (e.charge) n.b = Math.min(base, n.v); }
+  }
+  return n;
+}
+function progresse(items, notes, mal) {
+  const out = [];
+  for (const i in notes) {
+    const it = items[i], k = it.e + '|' + it.m, v = notes[i]; let n = null;
+    if (v === 'dur') { S.suites[k] = 0; n = cran(it, -1); }
+    else if (v === 'facile' && mal === 'non') { S.suites[k] = (S.suites[k] || 0) + 1; if (S.suites[k] >= 2) { S.suites[k] = 0; n = cran(it, 1); if (!n) out.push({ e: it.e, max: 1 }); } }
+    else S.suites[k] = 0;
+    if (!n) continue;
+    out.push({ e: it.e, a: it, b: n });
+    /* le même exercice, réglé pareil, évolue dans tous les programmes */
+    S.progs.forEach(p => p.items.forEach(z => { if (z.e === it.e && z.m === it.m && z.v === it.v && (z.c || 0) === (it.c || 0) && z.x) { z.v = n.v; if ('c' in n) { z.c = n.c; z.b = n.b; } z.x = Math.max(z.x, z.v); } }));
+  }
+  return out;
+}
+function bilanOK() {
+  const ch = progresse(P.prog.items, P.notes, P.mal), c = i => [cible(i), EX(i.e).charge ? kg(i) : ''].filter(Boolean).join(', ');
+  S.hist.unshift({ d: new Date().toISOString(), p: P.prog.id, n: P.prog.nom, min: Math.max(1, Math.round((Date.now() - P.deb) / 60000)) }); S.hist = S.hist.slice(0, 300); S.cours = null; garde();
+  const mal = P.mal === 'oui' ? '<p class="note r" style="margin-top:16px">Je ne monte rien cette fois. Si la douleur revient ou ne passe pas, parles-en à ton médecin ou à un kiné avant la prochaine séance.</p>' : P.mal === 'peu' ? '<p class="note" style="margin-top:16px">Je garde les mêmes réglages, le temps que la gêne passe.</p>' : '';
+  $('#play').innerHTML = `<div class="bilan"><h1 style="margin:14px 0 6px">La prochaine fois</h1>${mal}
+  ${ch.length ? `<div class="list" style="margin-top:16px">${ch.map(x => `<div class="row"><span class="thumb">${pic(EX(x.e), { c: EX(x.e).uni ? 'd' : '', full: 1 })}</span><span class="g"><b>${esc(EX(x.e).nom)}</b><span class="mut sm">${x.max ? 'Tu es à la limite prévue. Augmente-la dans le programme si tu veux continuer.' : esc(c(x.a)) + ' → <b style="display:inline;color:var(--ink)">' + esc(c(x.b)) + '</b>'}</span></span></div>`).join('')}</div>` : mal ? '' : '<p class="mut" style="margin-top:10px">Mêmes réglages. La régularité compte plus que la difficulté.</p>'}</div>
+  <button class="btn w" data-a="fini" style="max-width:560px;margin:8px auto 0">Terminer</button>`;
+}
+
+/* ---------- Actions ---------- */
+const sync = () => { if (ui.page === 'edit' && $('#pnom')) { ui.draft.nom = $('#pnom').value; ui.draft.note = $('#pnote').value; } if (ui.tab === 'claude' && $('#cbut')) { ui.cl.but = $('#cbut').value; } };
+const edite = (p, neuf) => { ui.draft = clone(p); ui.orig = JSON.stringify(ui.draft); ui.isNew = !!neuf; ui.page = 'edit'; render(); };
+const garder = () => { sync(); const d = normProg(ui.draft); if (d.court) S.progs.forEach(p => { if (p.id !== d.id) delete p.court; }); const k = S.progs.findIndex(p => p.id === d.id); k < 0 ? S.progs.push(d) : S.progs[k] = d; garde(); ui.page = null; return d; };
+function bouge(k, s) {
+  if (k === 'cmin') { sync(); ui.cl.min = clamp(ui.cl.min + 5 * s, 5, 90); return render(); }
+  if (k === 'ptempo') { const it = P.prog.items[P.st[P.x].i], ph = P.el / it.p; it.p = clamp(it.p + .5 * s, 1, 10); P.el = ph * it.p; const o = S.progs.find(p => p.id === P.prog.id), z = o && o.items[P.st[P.x].i]; if (z && z.e === it.e) { z.p = it.p; garde(); } return adj(); }
+  if (k.startsWith('i.')) {
+    k = k.slice(2); const i = ui.draft.items[ui.it], e = EX(i.e), t = i.m === 't', r = S.regl;
+    if (k === 'v') { i.v = t ? clamp(i.v + 5 * s, 5, 600) : clamp(i.v + s, 1, 60); if (e.charge) i.b = i.v; if (i.x && i.x < i.v) i.x = i.v; }
+    if (k === 'x') i.x = clamp(i.x + (t ? 5 : 1) * s, i.v, t ? 600 : 60);
+    if (k === 'p') i.p = clamp(i.p + .5 * s, 1, 10); if (k === 's') i.s = clamp(i.s + s, 1, 8); if (k === 'r') i.r = clamp(i.r + 5 * s, 0, 300);
+    if (k === 'd' || k === 'g') { i[k] = clamp(i[k] + s, 0, 8); if (!i.d && !i.g) i[k] = 1; }
+    if (k === 'c') i.c = s > 0 ? (i.c ? Math.min(r.hmax, i.c + r.hpas) : r.hmin) : (i.c - r.hpas < r.hmin ? 0 : i.c - r.hpas);
+    render(); return shItem(ui.it);
+  }
+  const r = S.regl; if (k === 'prep') r.prep = clamp(r.prep + 5 * s, 5, 60); if (k === 'hpas') r.hpas = clamp(r.hpas + .5 * s, .5, 10); if (k === 'hmin') r.hmin = clamp(r.hmin + s, 1, r.hmax); if (k === 'hmax') r.hmax = clamp(r.hmax + s, r.hmin, 100);
+  garde(); render();
+}
+async function copie(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { } a.remove(); return ok; } }
+async function exporte() {
+  const n = `espalier-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`, f = new File([JSON.stringify(S, null, 1)], n, { type: 'application/json' });
+  try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: n }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = n; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const A = {
+  tab: v => { sync(); ferme(); ui.tab = v; ui.page = null; render(); },
+  start: v => lance(v), reprendre: () => lance(S.cours.p, S.cours), oublier: () => { S.cours = null; garde(); render(); },
+  neuf: () => edite({ id: uid(), nom: '', jours: [], note: '', items: [] }, true), ouvre: v => edite(S.progs.find(p => p.id === v)),
+  fermer: () => { sync(); if (JSON.stringify(ui.draft) !== ui.orig) confirme('Quitter sans enregistrer ?', 'Tes changements sur ce programme seront perdus.', 'Quitter', () => { ui.page = null; render(); }, 1); else { ui.page = null; render(); } },
+  jour: v => { sync(); const j = ui.draft.jours, n = +v; ui.draft.jours = j.includes(n) ? j.filter(x => x !== n) : [...j, n].sort(); render(); },
+  monte: v => { sync(); const l = ui.draft.items, k = +v;[l[k - 1], l[k]] = [l[k], l[k - 1]]; render(); }, descend: v => { sync(); const l = ui.draft.items, k = +v;[l[k + 1], l[k]] = [l[k], l[k + 1]]; render(); },
+  item: v => { sync(); shItem(+v); }, itemsup: () => { ui.draft.items.splice(ui.it, 1); ferme(); render(); },
+  imode: v => { const i = ui.draft.items[ui.it]; if (i.m === v) return; const e = EX(i.e); Object.assign(i, v === 't' ? { m: 't', v: e.m === 't' ? e.v : 30 } : { m: 'r', v: e.m === 'r' ? e.v : 10, p: e.p || 3 }); if (v === 't') delete i.p; if (e.charge) i.b = i.v; if (i.x) i.x = i.v + (v === 't' ? 20 : 4); render(); shItem(ui.it); },
+  choisir: () => { sync(); ui.sel = []; shChoix(); }, pick: v => { ui.sel = ui.sel.includes(v) ? ui.sel.filter(x => x !== v) : [...ui.sel, v]; shChoix(); },
+  pickok: () => { ui.sel.forEach(id => ui.draft.items.push(defItem(EX(id)))); ui.sel = null; ferme(); render(); },
+  ft: v => { ui.ft = v; ui.sel && sheet().open ? shChoix() : render(); }, fm: () => { ui.fm = !ui.fm; ui.sel && sheet().open ? shChoix() : render(); },
+  sauver: () => { garder(); render(); toast('Programme enregistré'); }, sauverstart: () => { const d = garder(); render(); lance(d.id); },
+  dupliquer: () => { const d = clone(garder()); d.id = uid(); d.nom = (d.nom + ' (copie)').slice(0, 60); d.jours = []; delete d.court; S.progs.push(d); garde(); edite(d); toast('Copie créée'); },
+  supprimer: () => confirme('Supprimer ce programme ?', 'Les exercices restent disponibles pour tes autres programmes.', 'Supprimer', () => { S.progs = S.progs.filter(p => p.id !== ui.draft.id); if (S.cours && S.cours.p === ui.draft.id) S.cours = null; garde(); ui.page = null; render(); }, 1),
+  exo: v => shExo(v), exajout: (v, b) => { const p = S.progs.find(x => x.id === v); p.items.push(defItem(EX(b.dataset.e))); garde(); ferme(); render(); toast('Ajouté à ' + p.nom); },
+  exneuf: () => shPerso(), exmod: v => shPerso(v), exsup: v => confirme('Supprimer cet exercice ?', 'Il sera aussi retiré de tes programmes.', 'Supprimer', () => { S.progs.forEach(p => p.items = p.items.filter(i => i.e !== v)); S.persos = S.persos.filter(e => e.id !== v); S.cours = null; garde(); render(); }, 1),
+  px: v => { lisPerso(); const [k, x] = v.split(':'), e = ui.px; if (k === 'mat') e.mat = e.mat.includes(x) ? e.mat.filter(m => m !== x) : [...e.mat, x]; else if (k === 'uni' || k === 'charge') e[k] = e[k] ? 0 : 1; else e[k] = x; dessPerso(); },
+  photo: () => { lisPerso(); $('#fpho').click(); },
+  pxok: () => { lisPerso(); const e = normEx({ ...ui.px, id: ui.px.id || uid() }); if (!e) return toast('Donne un nom à l’exercice.'); const k = S.persos.findIndex(x => x.id === e.id); k < 0 ? S.persos.push(e) : S.persos[k] = e; S.progs = S.progs.map(p => normProg(p)); garde(); ferme(); render(); toast('Exercice enregistré'); },
+  ctype: v => { sync(); ui.cl.type = v; render(); }, copier: async () => { sync(); toast(await copie(demande()) ? 'Demande copiée. Colle-la dans Claude.' : 'Copie impossible sur cet appareil.'); },
+  coller: async () => { try { $('#crep').value = await navigator.clipboard.readText(); } catch (e) { toast('Touche le champ, puis « Coller ».'); $('#crep').focus(); } },
+  lire: () => { sync(); const t = $('#crep').value; if (!t.trim()) return toast('Colle d’abord la réponse de Claude.'); try { shApercu(lisReponse(t)); } catch (e) { if (typeof e !== 'string') console.error(e); ouvre('Programme illisible', `<p class="mut" style="margin-bottom:18px">${esc(typeof e === 'string' ? e : 'La réponse n’a pas le bon format. Demande à Claude de la redonner.')}</p><button class="btn w" data-a="shclose">OK</button>`); } },
+  preok: () => { const r = ui.pre; S.persos.push(...r.nv); S.progs.push(r.prog); garde(); ferme(); ui.tab = 'seances'; edite(r.prog); toast('Programme ajouté'); },
+  matneuf: () => { ouvre('Ajouter du matériel', '<label class="f" style="margin-top:0">Nom<input type="text" id="mn" maxlength="40" placeholder="Ex. : kettlebell 8 kg" autocomplete="off"></label><button class="btn w" style="margin-top:16px" data-a="matok">Ajouter</button>'); }, matok: () => { const n = $('#mn').value.trim(); if (!n) return toast('Donne un nom au matériel.'); S.mats.push({ id: uid(), nom: n, on: true }); garde(); ferme(); render(); },
+  matsup: v => confirme('Supprimer ce matériel ?', 'Les exercices qui l’utilisent n’en auront plus besoin.', 'Supprimer', () => { S.mats = S.mats.filter(m => m.id !== v); S.persos.forEach(e => e.mat = e.mat.filter(m => m !== v)); garde(); render(); }, 1),
+  moins: v => bouge(v, -1), plus: v => bouge(v, 1),
+  test: () => { sonOK(); bip(990, .22, .28); setTimeout(() => dis('Un, deux, trois. La voix fonctionne.'), 350); },
+  export: exporte, import: () => $('#fimp').click(), reset: () => confirme('Remettre les programmes d’origine ?', 'Tes programmes actuels seront remplacés. Ton matériel et tes exercices restent.', 'Remplacer', () => { S.progs = PROGS0().map(p => normProg(p)); S.suites = {}; S.cours = null; garde(); render(); toast('Programmes remis à zéro'); }, 1),
+  shclose: ferme, oui: () => { const f = ui.oui; ferme(); f && f(); },
+  pp: () => pause(), pnext: () => { P.last = performance.now(); suivant(false, ''); }, pprev: () => { if (P.el < 2 && P.x) P.x--; entre(); }, son: () => { S.regl.voix = !S.regl.voix; garde(); if (!S.regl.voix) try { speechSynthesis.cancel(); } catch (e) { } boutons(); toast(S.regl.voix ? 'Voix activée' : 'Voix coupée'); },
+  plus15: () => { P.st[P.x].dur += 15; peint(true); },
+  quitter: () => { const av = P.on; pause(false); ouvre('Arrêter la séance ?', `<div style="display:grid;gap:10px"><button class="btn w" data-a="continuer">Continuer</button>${P.done.size ? '<button class="btn sec2 w" data-a="terminer">Terminer et noter ce qui est fait</button>' : ''}<button class="btn warn w" data-a="abandon">Quitter sans enregistrer</button></div>`); P.av = av; },
+  continuer: () => { ferme(); pause(true); }, terminer: () => { ferme(); bilan(); }, abandon: () => { ferme(); S.cours = null; garde(); sortie(); },
+  mal: v => { P.mal = v; vBilan(); }, note: v => { const [i, n] = v.split(':'); P.notes[i] = n; vBilan(); }, bilanok: bilanOK, fini: sortie
+};
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-a]'); if (!b || b.disabled) return; if (b.closest('label') && b.tagName === 'BUTTON') ev.preventDefault(); const f = A[b.dataset.a]; if (f) f(b.dataset.v, b); });
+document.addEventListener('change', ev => {
+  const t = ev.target, d = t.dataset;
+  if (d.m) { S.mats.find(m => m.id === d.m).on = t.checked; garde(); }
+  else if (d.c === 'court') { sync(); t.checked ? ui.draft.court = 1 : delete ui.draft.court; }
+  else if (d.c === 'i.prog') { const i = ui.draft.items[ui.it]; if (t.checked) i.x = i.v + (i.m === 't' ? 20 : 4); else delete i.x; shItem(ui.it); }
+  else if (d.c) { S.regl[d.c] = t.checked; garde(); }
+  else if (d.s) { S.regl[d.s] = t.value; garde(); sonOK(); dis('Voix choisie.'); }
+  else if (t.id === 'fpho' && t.files[0]) photo(t.files[0]);
+  else if (t.id === 'fimp' && t.files[0]) { const f = t.files[0]; t.value = ''; f.text().then(x => { let d; try { d = normEtat(JSON.parse(x)); } catch (e) { } if (!d) return toast('Ce fichier n’est pas une sauvegarde de l’app.'); confirme('Importer cette sauvegarde ?', `Elle contient ${s1(d.progs.length, 'programme')}. Elle remplace tout ce qui est dans l’app.`, 'Importer', () => { S = d; garde(); render(); toast('Sauvegarde importée'); }); }); }
+});
+document.addEventListener('input', ev => { if (ev.target.dataset.t === 'consignes') { S.regl.consignes = ev.target.value; garde(); } });
+sheet().addEventListener('click', ev => { if (ev.target === sheet()) { if (P && !P.fin) return; ferme(); } });
+sheet().addEventListener('close', () => { cancelAnimationFrame(shAnim); ui.sel = null; });
+sheet().addEventListener('cancel', ev => { if (P && !P.fin) ev.preventDefault(); });
+
+charge(); S.progs = S.progs.map(p => normProg(p)); render();
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { if (ui.tab === 'reglages' && !P && !ui.page && !sheet().open) render(); }; } catch (e) { }
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); } catch (e) { }
+try { if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && top === self) navigator.serviceWorker.register('sw.js').catch(() => { }); } catch (e) { }
+/* l'app reste ouverte d'un jour à l'autre : on rafraîchit la date */
+let jourVu = dayKey(Date.now()); document.addEventListener('visibilitychange', () => { if (!document.hidden && !P && dayKey(Date.now()) !== jourVu) { jourVu = dayKey(Date.now()); if (!ui.page && !sheet().open) render(); } });
+</script>
+</body>
+</html>

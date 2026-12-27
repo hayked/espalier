@@ -1,0 +1,25 @@
+{
+ "name": "Espalier",
+ "short_name": "Espalier",
+ "description": "Mes programmes d’étirements et de musculation",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#EFF3F1",
+ "theme_color": "#EFF3F1",
+ "icons": [
+  {
+   "src": "icone-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
